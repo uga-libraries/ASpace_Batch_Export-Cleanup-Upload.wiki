@@ -1,5 +1,5 @@
 # ArchivesSpace Batching
-Hello and welcome to the ArchivesSpace Batching program wiki! This first page will discuss a little about the program and its related project. If you would like to get started installing the software, go here:  <insert link>. For developers, you can see more documentation in the Code Structure wiki page, found here: https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/Code-Structure.
+Hello and welcome to the ArchivesSpace Batching program wiki! This first page will discuss a little about the program and its related project. If you would like to get started installing the software, go here:  <insert link>. For developers, you can see more documentation in the [Code Structure section](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/Code-Structure).
 
 ## Summary
 
