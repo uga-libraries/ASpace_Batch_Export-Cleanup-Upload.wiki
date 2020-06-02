@@ -7,6 +7,7 @@ Path (where the EAD files are stored), and XTF Indexer Path (the filepath to the
 
 
 # EAD Screen
+![homepagev2-ead-001](https://user-images.githubusercontent.com/62658840/83071834-bc3f4880-a03b-11ea-87cb-dd394dff057e.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
