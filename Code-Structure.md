@@ -385,8 +385,8 @@ This function opens a window in the GUI that allows a user to choose specific ex
    2. Include digital objects (default is true)
    3. Use numbered container levels (default is true)
    4. Convert to EAD3 (default is false)
-   2. Open ASpace Exports on Export (default is false)
-   3. Set output folder
+   5. Open ASpace Exports on Export (default is false)
+   6. Set output folder
    
 The function will write the options selected to the defaults.json file.
 
