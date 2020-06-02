@@ -1,3 +1,13 @@
+# Process
+This is a walkthrough of the program and how it functions.
+
+1. It takes resource identifiers separated by new lines or commas from ArchivesSpace as inputs, searches
+the ArchivesSpace database, exports EAD, MARCXML, Container Labels, or PDF files for the resources
+specified, cleans the EAD.xml files, and saves them locally.
+2. For XTF users, EAD.xml or .pdf files as selected by the user are uploaded to the 
+XTF finding aid website/database and the program indexes just those records
+uploaded/changed.
+
 # Login Windows
 Upon running the program, the user is met with 2 windows:
 1. ArchivesSpace login credentials - input your username, password, and the ArchivesSpace
