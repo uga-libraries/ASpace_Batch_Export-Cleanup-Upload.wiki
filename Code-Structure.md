@@ -1,23 +1,52 @@
 # as_xtf_GUI.py
 This file acts as the Graphics User Interface (GUI) for the program. It uses 
 PySimpleGUI and its dependencies. There are _14_ functions in the program.
+
 ## run_gui()
-There's a lot to this function, so get ready for a wild and long ride.... This function 
-handles the GUI operation as outlined by PySimpleGUI's guidelines. There are 2 components
+This function handles the GUI operation as outlined by PySimpleGUI's guidelines. There are 2 components
 to it, the setup code and the _while_ loop.
+
+### Parameters
+1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 
 ### Steps
 #### Setup Code
-`sg.ChangeLookAndFeel()` changes the theme of the GUI (colors, button styles, etc.).
-`as_username`, `as_password`, `as_api`, `close_program_as`, `client`, `version`, `repositories`
-`cleanup_default` and `cleanup_options` store the options if a user wants to specify what 
-cleanup operations to run through cleanup.py.
+sg.ChangeLookAndFeel() changes the theme of the GUI (colors, button styles, etc.).
+
+1. as_username (str): user's ArchivesSpace username
+2. as_password (str): user's ArchivesSpace password
+3. as_api (str): the ArchivesSpace API URL
+4. close_program (bool): if a user exits the popup, this will return true and end run_gui()
+5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+version (str): the current version of ArchivesSpace
+6. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key           and id # as it's value
+7. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
+
+rid_box_len (int): sets the length of the Resource Identifier text box in the GUI
+
+`if xtf_version is True` - if a user on the first ASpace credentials popup indicates they want XTF features, then load the following variables using get_xtf_log()
+
+1. xtf_username (str): user's XTF username
+2. xtf_password (str): user's XTF password
+3. xtf_host (str): the host URL for the XTF instance.
+4. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+5. xtf_indexer_path (str): the path (file) where the website indexer is located
+6. close_program (bool): if a user exits the popup, this will return true and end run_gui()
+
+`cleanup_default` and `cleanup_options` store the options if a user wants to specify what cleanup operations to run through cleanup.py.
+
+#### GUI Layouts
 `menu_def` sets the options for the toolbar menu.
+`if xtf_version is False:` - if the user does not want XTF features displayed, then the following removes XTF features from the top menu
+
 `ead_layout`, `xtf_layout`, `marc_layout`, `contlabel_layout`, `pdf_layout` 
 all set the various layouts for their respective screens.
+
 `simple_layout_col1` and `simple_layout_col2` divide the layout into two columns, the first being defined with the
 multiline input for resource identifiers, the second defining the above export layouts and Output console.
+
 `layout_simple` sets the layout for the GUI.
+
 `window_simple` sets the window for the main screen. Any variable with _window follows the
 same logic.
 
@@ -88,8 +117,10 @@ options
 
 
 ## get_aspace_log()
+Gets a user's ArchiveSpace credentials.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
+2. xtf_checkbox (bool, optional): user input that is used to display XTF-related features in the GUI
 
 ### Returns
 1. as_username (str)
@@ -111,11 +142,12 @@ https://archivesspace-labs.github.io/ArchivesSnake/html/index.html
     as_password = None # ArchivesSpace credentials to to be set later in the function
     as_api = None
     client = None
+    asp_version = None # ArchivesSpace version
     repositories = {"Search Across Repositories (Sys Admin Only)": None}
+    xtf_version = True # checkbox for using XTF features set to true
     window_asplog_active = True  # To help break from the login verification while loop
     correct_creds = False # To help break out of the login verification while loop
-    close_program = False # If a user hits the X button, it passes that on to the 
-    # run_gui() function which closes the program entirely.
+    close_program = False # If a user hits the X button, it passes that on to the run_gui() function which closes the program entirely.
 
 #### while correct_creds is False
 Yes, I know it's weird. This while loop keeps the ArchivesSpace
@@ -125,8 +157,7 @@ to True.
 It sets the columns for the layout, the layout, and the window.
 
 #### while window_asplog_active is True
-Again, I know I could leave off the "is True" part. Just trying to be explicit. The way 
-the loop works is that the program "reads" the Window we made above in the setup code and 
+The way the loop works is that the program "reads" the Window we made above in the setup code and 
 returns events and values (event_log and values_log). The window takes the inputs 
 provided by the user using `as_username = values_log["_ASPACE_UNAME_"]` for instance.
 
@@ -137,6 +168,7 @@ until the credentials are correct, or the user exits out of the login window.
 
 
 ## get_xtf_log()
+Gets a user's XTF credentials.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 
@@ -181,6 +213,7 @@ until the credentials are correct, or the user exits out of the login window.
 
 
 ## get_eads()
+Iterates through the user input and sends them to as_export.py to fetch_results() and export_ead().
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -213,6 +246,7 @@ wants to keep the raw ASpace EAD exports.
 
 
 ## get_ead_options()
+Write the options selected to the defaults.json file.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
@@ -233,6 +267,7 @@ file will be kept on export.
 
 
 ## get_cleanup_defaults()
+Write the options selected to the defaults.json file.
 ### Parameters
 1. cleanup_defaults - (list) a list of all the default values a user can select for cleaning an EAD.xml file
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -266,6 +301,7 @@ The function will write the options selected to the defaults.json file.
 
 
 ## get_marcxml()
+Iterates through user input and sends them to as_export.py to fetch_results() and export_marcxml().
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -295,6 +331,7 @@ the if-else statement will determine if `self.error` is not none and print the e
 
 
 ## get_marc_options()
+Write the options selected to the defaults.json file.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
@@ -308,6 +345,7 @@ The function will write the options selected to the defaults.json file.
 
 
 ## get_pdfs()
+Iterates through the user input and sends them to as_export.py to fetch_results() and export_pdf().
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -337,6 +375,7 @@ the if-else statement will determine if `self.error` is not none and print the e
 
 
 ## get_pdf_options()
+Write the options selected to the defaults.json file.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
@@ -353,6 +392,7 @@ The function will write the options selected to the defaults.json file.
 
 
 ## get_contlabels()
+Iterates through the user input and sends them to as_export.py to fetch_results() and export_labels().
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -382,6 +422,7 @@ the if-else statement will determine if `self.error` is not none and print the e
 
 
 ## get_xtf_options()
+Set options for uploading and re-indexing records to XTF.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
@@ -396,6 +437,7 @@ The function will write the options selected to the defaults.json file.
 
 
 ## open_file()
+Takes a filepath and opens the folder according to Windows, Mac, or Linux.
 ### Parameters
 1. filepath - (str) a filepath as input
 
@@ -404,6 +446,7 @@ Windows, Mac, and Linux.
 
 
 ## fetch_local_files()
+Upload local files to remote host.
 ### Parameters
 1. local_file_dir - (str) the local file directory path used to determine what file to use for uploading to XTF
 2. select_files - a list of files to be uploaded to XTF
@@ -424,6 +467,7 @@ This script searches the ArchivesSpace database for a user-input resource identi
 EAD.xml, MARCXML, Container Labels (.tsv), and PDF files of the resource if found.
 
 ## Class ASExport
+Interacts with the ASpace API to search for and retrieve records.
 ### Parameters
 1. input_id - (str) a string value the user generated from the Resource Identifier box in the GUI
 2. repo_id - (int) an integer that contains the number for which a repository is assigned via the ArchivesSpace instance
@@ -485,6 +529,7 @@ self.results
 
 
 ## export_ead()
+Handles exporting EAD.xml files from ArchivesSpace.
 ### Parameters
 1. include_unpublished=False - (bool) Optional parameter
 2. include_daos=True - (bool) Optional parameter
@@ -513,6 +558,7 @@ source_eads folder and return the filepath and result
 
 
 ## export_marcxml()
+Handles exporting MARCXML files from ArchivesSpace.
 ### Parameters
 1. include_unpublished=False - (bool) Optional parameter
 
@@ -534,6 +580,7 @@ source_marcs folder and return the filepath and result
 
 
 ## export_pdf()
+Handles exporting PDF files from ArchivesSpace.
 ### Parameters
 1. include_unpublished=False - (bool) Optional parameter
 2. include_daos=True - (bool) Optional parameter
@@ -562,7 +609,7 @@ source_pdfs folder and return the filepath and result
 
 
 ## export_labels()
-This function handles exporting container label files from ArchivesSpace. The steps for this function are as follows:
+This function handles exporting container label files from ArchivesSpace.
 
 ### Steps
 1. Run a client.get (similar to request.get) to make a call to the ArchivesSpace API to
@@ -583,10 +630,8 @@ and creates a class instance of `EADRecord`, running a host of class methods on 
 EAD.xml file and returns it to the function, which writes the new file to the folder
 clean_eads.
 
-The code begins with a for loop checking if the folders source_eads and clean_eads
-exist. If either do not exist, they are created there.
-
 ## Class EADRecord
+Modify an EAD.xml file for web display and EAD2002 compatibility.
 ### Parameters
 1. file_root - (lxml.Element object) an lxml.element root to be edited by different methods in the class
 
@@ -677,11 +722,10 @@ This script creates the default folders for exporting records as well as default
 by this script include: clean_eads, source_eads, source_labels, source_marcs, and source_pdfs. These folders are 
 created at the same level as the script that creates them, as well as defaults.json.
 
-The script contains _3_ functions:
+The script contains _2_ functions:
 
 ## set_default_file()
-This function checks the defaults.json file to make sure it contains all the appropriate keys and if there is an error,
-creates a new defaults.json file and returns the data.
+This function checks the defaults.json file to make sure it contains all the appropriate keys and if there is an error, creates a new defaults.json file and returns the data.
 ##### Returns
 1. `json_data` - (dict) a dictionary containing all the data for default behavior for the GUI
 
@@ -699,29 +743,6 @@ creates a new defaults.json file and returns the data.
    1. Print an error message
    2. Overwrite defaults.json and write the new data to the file.
 6. Open defaults.json again and load the the data into `json_data`
-
-
-## set_default_file_xtf()
-This function checks the defaults.json file to make sure it contains all the appropriate keys and if there is an error,
-creates a new defaults.json file and returns the data. This includes information needed for XTF upload.
-### Returns
-1. `json_data` - (dict) a dictionary containing all the data for default behavior for the GUI
-
-### Steps:
-1. Run `create_default_folders()` function, which creates folders at the same level of the script
-2. establish filepaths for the folders generated by `create_default_folders()`
-3. `xtf_default` - (list) a list containing all the keys that should be contained within defaults.json for XTF version
-4. Under try:
-   1. Open defaults.json and load the data into `json_data`
-   2. Iterate through the keys and values and append all the keys to the list `defaults_keys`
-   3. If the value of the key is a dictionary, iterate through that dictionary and append the keys to `defaults_keys`. 
-   This is done because there are only 2 levels of dictionaries in defaults.json.
-   4. Iterate through the keys in `xtf_default` and check to make sure the same keys exist in `defaults_keys`
-5. Under except:
-   1. Print an error message
-   2. Overwrite defaults.json and write the new data to the file.
-6. Open defaults.json again and load the the data into `json_data`
-
 
 ## create_default_folders()
 This script checks for the existance of the folders clean_eads, source_eads, source_labels, source_marcs, and 
