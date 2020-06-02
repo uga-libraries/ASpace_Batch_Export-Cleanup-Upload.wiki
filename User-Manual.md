@@ -8,7 +8,7 @@ specified, cleans the EAD.xml files, and saves them locally.
 XTF finding aid website/database and the program indexes just those records
 uploaded/changed.
 
-# Login Windows
+## Login Windows
 Upon running the program, the user is met with 2 windows:
 1. ArchivesSpace login credentials - input your username, password, and the ArchivesSpace
 API URL.
@@ -16,7 +16,7 @@ API URL.
 Path (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
 
 
-# EAD Screen
+## EAD Screen
 ![homepagev2-ead-001](https://user-images.githubusercontent.com/62658840/83071834-bc3f4880-a03b-11ea-87cb-dd394dff057e.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
@@ -48,7 +48,7 @@ ArchivesSpace database for resource identifiers that match the inputs. It will t
     folder in the EAD Export Options
 
 
-# MARCXML Screen
+## MARCXML Screen
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -66,7 +66,7 @@ to the default directory or one specified by the user.
     2. Open Output - open the folder where MARCXML files are being exported to.
 
 
-# Container Labels Screen
+## Container Labels Screen
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -87,7 +87,7 @@ to the default directory or one specified by the user.
     to.
  
 
-# PDF Screen
+## PDF Screen
 !WARNING! - This feature is only compatible with ArchivesSpace version 2.8.0 or 2.5.1 and below. Versions 2.6 - 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
 
 
