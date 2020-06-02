@@ -10,10 +10,11 @@ uploaded/changed.
 
 ## Login Windows
 Upon running the program, the user is met with 2 windows:
-1. ArchivesSpace login credentials - input your username, password, and the ArchivesSpace
-API URL.
-2. XTF login credentials - input your username, password, the XTF Hostname, XTF Remote
-Path (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
+### ArchivesSpace login credentials
+Input your username, password, and the ArchivesSpace API URL. Use XTF Version - check this box if you want to use XTF features (default is checked)
+
+### XTF login credentials
+Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
 
 
 ## EAD Screen
@@ -21,7 +22,7 @@ Path (where the EAD files are stored), and XTF Indexer Path (the filepath to the
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
-repository clicking on the "Save Repository as Default" button. 
+repository clicking on the "SAVE" button. 
 
 
 There are 3 sections of options:
@@ -52,7 +53,7 @@ ArchivesSpace database for resource identifiers that match the inputs. It will t
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
-repository clicking on the "Save Repository as Default" button.
+repository clicking on the "SAVE" button.
 
 
 There are 2 options:
@@ -70,7 +71,7 @@ to the default directory or one specified by the user.
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
-repository clicking on the "Save Repository as Default" button.
+repository clicking on the "SAVE" button.
 
 
 There are 2 options:
@@ -94,7 +95,7 @@ to the default directory or one specified by the user.
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
-repository clicking on the "Save Repository as Default" button.
+repository clicking on the "SAVE" button.
 
 
 There are 2 options:
