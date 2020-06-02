@@ -2,8 +2,8 @@
 Upon running the program, the user is met with 2 windows:
 1. ArchivesSpace login credentials - input your username, password, and the ArchivesSpace
 API URL.
-2. XTF login credentials - input your username, password, the XTF Hostname and XTF Remote
-Path (where the EAD files are stored).
+2. XTF login credentials - input your username, password, the XTF Hostname, XTF Remote
+Path (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
 
 
 # EAD Screen
