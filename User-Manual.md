@@ -67,8 +67,11 @@ There are 2 options:
 (Large Box #1) listing them in either newlines or separated by commas, this button will search the 
 ArchivesSpace database for resource identifiers that match the inputs. It will return the files according
 to the default directory or one specified by the user.
+
+* Note: the files returns are in .tsv format
+
 2. Options:
-    1. Open Output - open the folder where MARCXML files are being exported to.
+    1. Open Output - open the folder where container label files are being exported to.
     2. Choose Output Folder: - Choose the output folder where you would like container labels to be exported
     to.
  
@@ -91,4 +94,4 @@ to the default directory or one specified by the user.
 2. Options:
     1. PDF Export Options - This button allows the user to customize how they would like the PDF records to 
     be exported. This includes setting the output folder for exports.
-    2. Open Output - open the folder where MARCXML files are being exported to.
+    2. Open Output - open the folder where PDF files are being exported to.
