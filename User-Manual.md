@@ -39,8 +39,37 @@ ArchivesSpace database for resource identifiers that match the inputs. It will t
     1. EAD Export Options - This button allows the user to customize how they would like the EAD records to 
     be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup
     process on the exported EAD.xml records.
+       1. Include unpublished components (default is false)
+       2. Include digital objects (default is true)
+       3. Use numbered container levels (default is true)
+       4. Convert to EAD3 (default is false)
+       5. Keep raw ASpace Exports (default is false)
+       6. Set raw ASpace output folder
+       7. Clean EAD records on export (default is true)
+       8. Set clean ASpace output folder
     2. Cleanup Options - This button allows the user to select what sorts of cleanup they would like the 
     EAD record to run through. The default is set to all.
+       1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and
+       copies it to the <eadid> element in the EAD.xml file.
+       2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and 
+       checks if there is content in the element. If not, it is deleted.
+       3. Remove Non-Alphanumerics and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
+       removes non-alphanumeric characters from the beginning of extent elements. An example would be: 
+       `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
+       4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates
+       that include words such as circa, ca. approximately, etc.
+       5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container
+       element that does not already have a label attribute.
+       6. Delete Empty Containers - Searches an EAD.xml file for all container elements
+       and deletes any that are empty.
+       7. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
+       a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
+       8. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
+       Archivists Toolkit unique identifier. Deletes that element.
+       9. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element.
+       10. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
+       11. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
+       element with an empty `<ead>` element.
 3. Output:
     1. Open Cleaned EAD Folder - This button opens the folder where EAD records that have gone through the
     cleanup process are saved. You can customize this folder in EAD Export Options.
@@ -48,6 +77,26 @@ ArchivesSpace database for resource identifiers that match the inputs. It will t
     this button will open the folder where the raw ASpace EAD records are saved. You can customize this
     folder in the EAD Export Options
 
+### XTF Frame
+Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
+
+#### Upload
+This button will open another window in the GUI. It will display a list of files you can select by clicking on the ones you want to upload - or press CTRL A to select all of them. After selecting, you can "Upload to XTF" by clicking the button.
+
+You can also select different options for the upload, including: 
+
+1. Re-index changed records upon upload (default is true)
+2. Select source folder of records
+3. Change XTF Login Credentials - button that opens the XTF popup window
+
+#### Index Changed Records
+This button will take the Indexer file the user entered in the XTF Indexer Path field and run a command line to re-index any new or changed records. The commands run are **`-index -default`**
+
+#### XTF Options
+
+1. Re-index changed records upon upload (default is true)
+2. Select source folder of records
+3. Change XTF Login Credentials - button that opens the XTF popup window
 
 ## MARCXML Screen
 On the top right contains 4 radio buttons where users can select
@@ -64,6 +113,9 @@ to the default directory or one specified by the user.
 2. Options:
     1. MARCXML Export Options - allows user to specify options on how to export their MARCXML and what folder
     they want the records saved in.
+       1. Include unpublished components (default is false)
+       2. Open output folder on export (default is false)
+       3. Set output folder
     2. Open Output - open the folder where MARCXML files are being exported to.
 
 
@@ -106,4 +158,10 @@ to the default directory or one specified by the user.
 2. Options:
     1. PDF Export Options - This button allows the user to customize how they would like the PDF records to 
     be exported. This includes setting the output folder for exports.
+       1. Include unpublished components (default is false)
+       2. Include digital objects (default is true)
+       3. Use numbered container levels (default is true)
+       4. Convert to EAD3 (default is false)
+       5. Open ASpace Exports on Export (default is false)
+       6. Set output folder
     2. Open Output - open the folder where PDF files are being exported to.
