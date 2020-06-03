@@ -172,7 +172,7 @@ Open the folder where PDF files are being exported to.
 
 ## Menu Options
 ### File
-<img width="160" alt="Menu_Options-File-001" src="https://user-images.githubusercontent.com/62658840/83673134-602d7480-a5a5-11ea-9df9-e94995e3c6c8.png">
+<img width="400" alt="Menu_Options-File-001" src="https://user-images.githubusercontent.com/62658840/83673134-602d7480-a5a5-11ea-9df9-e94995e3c6c8.png">
 
    1. Open Cleaned EAD Folder - opens the folder where EAD records have been sent through the cleanup process. Is set to    clean_eads by default
    2. Open Raw ASpace Exports - opens the folder where EAD records are exported to from ArchivesSpace - no cleanup run. Is    set to source_eads by default
@@ -181,7 +181,7 @@ Open the folder where PDF files are being exported to.
    5. Exit - exits the program
 
 ### Edit
-<img width="208" alt="Menu_Options-Edit-001" src="https://user-images.githubusercontent.com/62658840/83673923-d0d49100-a5a5-11ea-8cd7-62eff1f3eb69.png">
+<img width="400" alt="Menu_Options-Edit-001" src="https://user-images.githubusercontent.com/62658840/83673923-d0d49100-a5a5-11ea-8cd7-62eff1f3eb69.png">
 
    1. Change ASpace Login Credentials - a window to reset your ArchivesSpace credentials
    2. Change XTF Login Credentials (XTF VERSION ONLY) - a window to reset your XTF credentials
