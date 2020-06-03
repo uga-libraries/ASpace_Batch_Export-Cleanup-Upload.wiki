@@ -18,7 +18,7 @@ Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD f
 
 
 ## EAD Screen
-![homepagev2-ead-001](https://user-images.githubusercontent.com/62658840/83071834-bc3f4880-a03b-11ea-87cb-dd394dff057e.gif)
+![homepage-ead-003](https://user-images.githubusercontent.com/62658840/83671684-1cd20680-a5a3-11ea-96c5-6847d47547ab.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -76,6 +76,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
    folder in the EAD Export Options
 
 ## XTF Frame
+![xtf-001](https://user-images.githubusercontent.com/62658840/83671923-74707200-a5a3-11ea-9bd0-5dc7f04e8b48.gif)
 Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
 
 ### Upload
@@ -97,6 +98,7 @@ This button will take the Indexer file the user entered in the XTF Indexer Path 
 3. Change XTF Login Credentials - button that opens the XTF popup window
 
 ## MARCXML Screen
+![marcxml-001](https://user-images.githubusercontent.com/62658840/83671823-4c810e80-a5a3-11ea-8e8f-1f14849ee08f.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -117,6 +119,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 
 ## Container Labels Screen
+![contlabels-001](https://user-images.githubusercontent.com/62658840/83671869-5dca1b00-a5a3-11ea-8625-e14a753c1486.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
