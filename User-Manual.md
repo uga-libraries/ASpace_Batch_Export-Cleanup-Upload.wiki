@@ -185,7 +185,7 @@ Open the folder where PDF files are being exported to.
 
    1. Change ASpace Login Credentials - a window to reset your ArchivesSpace credentials
    2. Change XTF Login Credentials (XTF VERSION ONLY) - a window to reset your XTF credentials
-   3. Change XTF Options (XTF VERSION ONLY) - change XTF options, same as above in XTF Frame: [XTF Options]   (https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#xtf-options)
+   3. Change XTF Options (XTF VERSION ONLY) - change XTF options, same as above in XTF Frame: [XTF Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#xtf-options)
    4. Change EAD Cleanup Defaults - same as [Cleanup Defaults](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#cleanup-options) button above
    5. Change EAD Export Options - same as [EAD Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#ead-export-options) button above
    6. Change MARCXML Export Options - same as [MARCXML Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#marcxml-export-options) button above
