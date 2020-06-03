@@ -56,7 +56,7 @@ and returns events and values (`event_simple` and `values_simple`). If a user cl
 with a specific key as outlined in the layout, that is acted upon under the following
 `if` statements.
 
-There are _28_ `if` statements in the while loop:
+There are _29_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
 for the user.
 2. `if event_simple == "_EXPORT_EAD_RAD_":` This sets the screen to the EAD layout
@@ -106,13 +106,14 @@ true and let users uncheck options??). Outlined in the toolbar menu (Edit or Fil
 25. `if event_simple == "About":` - displays a popup (really another window) describing info
 about the program version. Users can select the Check Github button, which will open a 
 browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
+26. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
 
-26. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
+27. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
 (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute 
 an indexing of the most recent files to be uploaded
-27. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+28. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
 This will NOT do a clean index, but only indexing the any changed or new files added to the XTF remote path
-28. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
+29. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
 options
 
 
