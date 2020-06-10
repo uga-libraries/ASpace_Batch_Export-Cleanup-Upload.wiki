@@ -698,14 +698,16 @@ to keep the exports that come from as_export.py, this parameter will prevent the
 function from deleting those files in source_eads.
 
 ### Returns
-1. results - (str) a string that contains the results from the export process
+1. (bool) - if True, the XML was valid. If False, the XML was not valid.
+2. results - (str) a string that contains the results from the export process
 
 ### Steps:
 1. `filename` (str) set the value as the filename for the record
-2. `fileparent` (str) set the value as the parent folder's path for the record
+2. `valid_err` (str) set the value to any xml validation errors encountered while parsing
 3. Create an XML parser using lxml to remove redundant namespaces
 4. Generate an lxml compatible tree for the record using `etree.parse`, passing our filepath and custom parser as made
 above.
+   1. If above fails, an exception is raised and the function returns False and the validation error message.
 5. Get the root of the tree using `tree.getroot()`, an lxml function
 6. Create an EADRecord instance, passing the root to the class EADRecord
 7. Run the method `clean_suite()`, passing the parameters for our EADRecord instance and `custom_clean`, our list of
