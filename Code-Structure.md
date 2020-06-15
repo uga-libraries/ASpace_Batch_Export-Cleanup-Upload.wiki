@@ -715,20 +715,22 @@ function from deleting those files in source_eads.
 
 ### Steps:
 1. `filename` (str) set the value as the filename for the record
-2. `valid_err` (str) set the value to any xml validation errors encountered while parsing
-3. Create an XML parser using lxml to remove redundant namespaces
-4. Generate an lxml compatible tree for the record using `etree.parse`, passing our filepath and custom parser as made
+2. `fileparent` (str) set the filepath of the parent directory of the file
+3. `valid_err` (str) set the value to any xml validation errors encountered while parsing
+4. Create an XML parser using lxml to remove redundant namespaces
+5. Generate an lxml compatible tree for the record using `etree.parse`, passing our filepath and custom parser as made
 above.
    1. If above fails, an exception is raised and the function returns False and the validation error message.
-5. Get the root of the tree using `tree.getroot()`, an lxml function
-6. Create an EADRecord instance, passing the root to the class EADRecord
-7. Run the method `clean_suite()`, passing the parameters for our EADRecord instance and `custom_clean`, our list of
+6. Get the root of the tree using `tree.getroot()`, an lxml function
+7. Create an EADRecord instance, passing the root to the class EADRecord
+8. Run the method `clean_suite()`, passing the parameters for our EADRecord instance and `custom_clean`, our list of
 methods we want to use to clean the EAD record
-8. `clean_ead_file_root` is the path we want the cleaned EAD record to be delivered, passing our output directory and 
+9. `clean_ead_file_root` is the path we want the cleaned EAD record to be delivered, passing our output directory and 
 filepath as `file`
-9. Open and write our EAD record to the `clean_ead_file_root`. This is writing a bytes object, what 'wb' stands for. 
+10. Open and write our EAD record to the `clean_ead_file_root`. This is writing a bytes object, what 'wb' stands for. 
 This is because lxml roots return bytes objects.
-10. Check if the user in the GUI indicated they want to keep the raw ArchivesSpace EAD export record. If not, delete
+11. Iterate through the files in the source folder and check if any of them are older than 2 months. If so, delete them.
+12. Check if the user in the GUI indicated they want to keep the raw ArchivesSpace EAD export record. If not, delete
 all the records in the user specified source folder (source_eads by default)
 
 
@@ -741,7 +743,7 @@ The script contains _2_ functions:
 
 ## set_default_file()
 This function checks the defaults.json file to make sure it contains all the appropriate keys and if there is an error, creates a new defaults.json file and returns the data.
-##### Returns
+### Returns
 1. `json_data` - (dict) a dictionary containing all the data for default behavior for the GUI
 
 ### Steps:
@@ -763,6 +765,13 @@ This function checks the defaults.json file to make sure it contains all the app
 This script checks for the existance of the folders clean_eads, source_eads, source_labels, source_marcs, and 
 source_pdfs within the current working directory. It loops and checks each folder individually and if not found 
 will create a new folder.
+
+## reset_defaults()
+Deletes and recreates defaults.json file
+
+### Steps
+1. Checks if defaults.json exists in the current directory and if so, deletes it.
+2. Runs set_defaults_file() function to recreate the defaults file.
 
 
 # xtf_upload.py
