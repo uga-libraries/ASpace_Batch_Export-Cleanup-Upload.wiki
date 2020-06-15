@@ -56,7 +56,7 @@ and returns events and values (`event_simple` and `values_simple`). If a user cl
 with a specific key as outlined in the layout, that is acted upon under the following
 `if` statements.
 
-There are _29_ `if` statements in the while loop:
+There are _31_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
 for the user.
 2. `if event_simple == "_EXPORT_EAD_RAD_":` This sets the screen to the EAD layout
@@ -70,50 +70,49 @@ cleaning the EAD.xml files. Under this are `if values_simple["_OPEN_RAW_"] is Tr
 checks if the user selected the "Open raw ASpace exports" checkbox.
 8. `if event_simple == "_EAD_OPTIONS_" or event_simple == "Change EAD Export Options":` This is the 'EAD Export
 Options' button.
-9. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
+9. `if event_simple == "Change EAD Cleanup Defaults" or event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users can change the operations of cleanup.py script. Outlined in the toolbar menu (Edit)
+10. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
 Cleaned EAD Folder' button. Opens clean_eads folder. Outlined in the toolbar menu
-10. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
+11. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
 'Open Raw ASpace Exports' button. Opens the source_eads folder. Outlined in the toolbar menu and button
-11. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
+12. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
 MARCXML files in the default folder or folder specified by the user
-12. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
+13. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-13. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
+14. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
 button 'MARCXML Export Options'
-14. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
+15. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
 PDF files in the default folder or folder specified by the user
-15. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
+16. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-16. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
+17. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
 button 'PDF Export Options'
-17. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
+18. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
 container label (.tsv) files in the default folder or folder specified by the user
-18. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
+19. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
 container label folder or folder as specified by the user
-19. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
-20. `if event_simple == "Change ASpace Login Credentials":` - runs the function 
-`get_aspace_log()` to set ArchivesSpace login credentials. Outlined in the toolbar menu 
-(Edit or File/Settings)
-21. `if event_simple == 'Change XTF Login Credentials':` - runs the function `get_xtf_log()`
-to set XTF login credentials. Outlined in the toolbar menu (Edit or File/Settings)
+20. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
+21. `if event_simple == "_CONTOPT_HELP_":` - Opens a new tab in a user's browser to the Github Wiki/User Manual section
 22. `if event_simple == "Clear Cleaned EAD Folder":` - deletes all files in clean_eads. 
 Outlined in the toolbar menu (File)
 23. `if event_simple == "Clear Raw ASpace Export Folder":` - deletes all files in 
 source_eads. Outlined in the toolbar menu (File)
-24. `if event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users
-can change the operations of cleanup.py script. Still working on this (should set all to
-true and let users uncheck options??). Outlined in the toolbar menu (Edit or File/Settings)
-25. `if event_simple == "About":` - displays a popup (really another window) describing info
+24. `if event_simple == "Reset Defaults":` - will reset a user's default settings such as folders, options, login credentials
+25. `if event_simple == "Change ASpace Login Credentials":` - runs the function 
+`get_aspace_log()` to set ArchivesSpace login credentials. Outlined in the toolbar menu 
+(Edit)
+26. `if event_simple == 'Change XTF Login Credentials':` - runs the function `get_xtf_log()`
+to set XTF login credentials. Outlined in the toolbar menu (Edit)
+27. `if event_simple == "About":` - displays a popup (really another window) describing info
 about the program version. Users can select the Check Github button, which will open a 
 browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
-26. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
-
-27. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
+28. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
+29. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
 (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute 
 an indexing of the most recent files to be uploaded
-28. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+30. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
 This will NOT do a clean index, but only indexing the any changed or new files added to the XTF remote path
-29. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
+31. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
 options
 
 
@@ -124,13 +123,14 @@ Gets a user's ArchiveSpace credentials.
 2. xtf_checkbox (bool, optional): user input that is used to display XTF-related features in the GUI
 
 ### Returns
-1. as_username (str)
-2. as_password (str)
-3. as_api (str)
-4. close_program (bool)
-5. client (ASnake.client object)
-6. version (str)
-7. repositories (dict)
+1. as_username (str): user's ArchivesSpace username
+2. as_password (str): user's ArchivesSpace password
+3. as_api (str): the ArchivesSpace API URL
+4. close_program (bool): if a user exits the popup, this will return true and end run_gui()
+5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+6. version (str): the current version of ArchivesSpace
+7. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key and id # as it's value
+8. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
 
 ### Steps
 This function gets a user's ArchiveSpace credentials. There are 3 components
@@ -146,6 +146,7 @@ https://archivesspace-labs.github.io/ArchivesSnake/html/index.html
     asp_version = None # ArchivesSpace version
     repositories = {"Search Across Repositories (Sys Admin Only)": None}
     xtf_version = True # checkbox for using XTF features set to true
+    save_button_asp = "" - set to either " Save and Continue " or " Save and Close " depending on login or in-program window. It changes the language of the save button.
     window_asplog_active = True  # To help break from the login verification while loop
     correct_creds = False # To help break out of the login verification while loop
     close_program = False # If a user hits the X button, it passes that on to the run_gui() function which closes the program entirely.
@@ -172,6 +173,7 @@ until the credentials are correct, or the user exits out of the login window.
 Gets a user's XTF credentials.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
+2. login (bool): determines whether window is on initial popup or within program. It changes the language of the save button
 
 ### Returns
 1. xtf_username (str) 
@@ -451,16 +453,26 @@ Upload local files to remote host.
 ### Parameters
 1. local_file_dir - (str) the local file directory path used to determine what file to use for uploading to XTF
 2. select_files - a list of files to be uploaded to XTF
+### Returns
+1. (list): contains filepaths for files to be uploaded to XTF
 
 This function creates a list of the files to be uploaded to XTF, as written by Todd Birchard in his article
 'SSH & SCP in Python with Paramiko', https://hackersandslackers.com/automate-ssh-scp-python-paramiko/
 
 
+## setup_files()
+Checks for directories in the current directory the GUI or .exe is located and tries to open defaults.json
+### Returns
+1. json_data (dict): contains data from defaults.json for user's default settings
+
+### Steps
+The function first gets the current working directory, then performs an os.walk(), iterating through the root, directories, and files looking for the following directories: clean_eads, source_eads, source_marcs, source_pdfs, source_labels. If any of the above are not found, the function create_default_folders() from setup.py is run.
+
+It also attempts to open and load the data from defaults.json. If unable to, it will create a new defaults.json file with default values as assigned by the set_defaults_file() function from setup.py.
+
+
 ## if __name__ == "__main__"
-main checks for directories in the current directory the GUI or .exe is located. If one of the folders is not found,
-it runs the setup.py file. It also tries to open the defaults.json file and load it. If it does not work, it will
-run either the xtf `set_default_file_xtf()` or non-xtf `set_default_file()` setup.py functions. It will proceed to
-run the `run_gui()` function with the json_data loaded from defaults.json.
+Will run the `run_gui()` function with the json_data returned from setup_files().
 
 
 # as_export.py
