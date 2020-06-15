@@ -791,7 +791,4 @@ The GUI was designed to allow a user to save their preferred default behavior. T
 defaults.json and will be present when the user closes and re-opens the program.
 
 ## Resetting to Default
-Currently, if you want to reset your defaults, you must delete the file defaults.json and run as_XTF_GUI.py. This will
-initiate the setup.py script to run. Or, after deleting defaults.json, you can run setup.py seperately.
-
-Resetting to default from the GUI is an expected functionality to be included in future updates.
+Currently, if you want to reset your defaults, you can reset them through the GUI in the menu (File) or you must delete the file defaults.json and run as_XTF_GUI.py. This will initiate the setup.py script to run.
