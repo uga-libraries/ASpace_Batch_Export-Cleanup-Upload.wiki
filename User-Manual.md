@@ -11,11 +11,13 @@ uploaded/changed.
 ## Login Windows
 Upon running the program, the user is met with 2 windows:
 ### ArchivesSpace login credentials
-![ASpace_Login_Popup-001](https://user-images.githubusercontent.com/62658840/83672389-2c058400-a5a4-11ea-990b-018cb3594949.JPG)
+![ASpace_Login_Popup-002](https://user-images.githubusercontent.com/62658840/84824877-95e34c00-afee-11ea-8a79-6071770565ce.jpg)
+
 Input your username, password, and the ArchivesSpace API URL. Use XTF Version - check this box if you want to use XTF features (default is checked)
 
 ### XTF login credentials
-![XTF_Login_Popup-001](https://user-images.githubusercontent.com/62658840/83672417-39227300-a5a4-11ea-893f-e21fc66e4d15.JPG)
+![XTF_Login_Popup-002](https://user-images.githubusercontent.com/62658840/84824992-c1663680-afee-11ea-95f4-55cb3b93058c.jpg)
+
 Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
 
 
