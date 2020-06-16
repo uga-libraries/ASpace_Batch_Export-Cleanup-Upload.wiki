@@ -172,12 +172,11 @@ Open the folder where PDF files are being exported to.
 
 ## Menu Options
 ### File
-<img width="400" alt="Menu_Options-File-001" src="https://user-images.githubusercontent.com/62658840/83673134-602d7480-a5a5-11ea-9df9-e94995e3c6c8.png">
+![Menu_Options-File-002](https://user-images.githubusercontent.com/62658840/84822685-1902a300-afeb-11ea-9d04-8073515dfc00.png)
 
-   1. Open Cleaned EAD Folder - opens the folder where EAD records have been sent through the cleanup process. Is set to    clean_eads by default
-   2. Open Raw ASpace Exports - opens the folder where EAD records are exported to from ArchivesSpace - no cleanup run. Is    set to source_eads by default
-   3. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are -     not cleaned records
-   4. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
+   1. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are -     not cleaned records
+   2. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
+   3. Reset Defaults - Resets the settings for all available options, including folder locations
    5. Exit - exits the program
 
 ### Edit
