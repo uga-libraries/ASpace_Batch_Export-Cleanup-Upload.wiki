@@ -68,8 +68,8 @@ EAD record to run through. The default is set to all.
    7. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
    a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
    8. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
-   Archivists Toolkit unique identifier. Deletes that element.
-   9. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element.
+   Archivists' Toolkit unique identifier. Deletes that element.
+   9. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
    10. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
    11. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
    element with an empty `<ead>` element.
