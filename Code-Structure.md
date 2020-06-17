@@ -1,6 +1,6 @@
 # as_xtf_GUI.py
 This file acts as the Graphics User Interface (GUI) for the program. It uses 
-PySimpleGUI and its dependencies. There are _14_ functions in the program.
+PySimpleGUI and its dependencies. There are _15_ functions in the program.
 
 ## run_gui()
 This function handles the GUI operation as outlined by PySimpleGUI's guidelines. There are 2 components
