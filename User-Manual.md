@@ -60,7 +60,7 @@ EAD record to run through. The default is set to all.
    removes non-alphanumeric characters from the beginning of extent elements. An example would be: 
    `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
    4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates
-   that include words such as circa, ca. approximately, etc.
+   that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
    5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container
    element that does not already have a label attribute.
    6. Delete Empty Containers - Searches an EAD.xml file for all container elements
