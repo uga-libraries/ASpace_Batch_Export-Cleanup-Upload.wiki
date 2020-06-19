@@ -56,8 +56,8 @@ EAD record to run through. The default is set to all.
    copies it to the `<eadid>` element.
    2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and 
    checks if there is content in the element. If not, it is deleted.
-   3. Remove Non-Alphanumerics and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
-   removes non-alphanumeric characters from the beginning of extent elements. An example would be: 
+   3. Remove `(), [], {}` from and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
+   removes brackets, braces, and parentheses from extent elements if they begin with them. An example would be: 
    `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
    4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates
    that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
