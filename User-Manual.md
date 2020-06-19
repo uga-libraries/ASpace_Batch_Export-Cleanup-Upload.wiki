@@ -53,7 +53,7 @@ This button allows the user to select what sorts of cleanup they would like the
 EAD record to run through. The default is set to all.
 
    1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and
-   copies it to the <eadid> element in the EAD.xml file.
+   copies it to the eadid element.
    2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and 
    checks if there is content in the element. If not, it is deleted.
    3. Remove Non-Alphanumerics and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
