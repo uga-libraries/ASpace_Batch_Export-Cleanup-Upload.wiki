@@ -537,7 +537,7 @@ resource, split it on "/"'s and take the last number as the value of `resource_u
 `resource_repo`
 9. Any results that fail this are put in the `non_match_results` dictionary.
 10. Check if there are any results in `non_match_results` and not in `match_results` and return a value in self.error.
-11. Check if ther are any results in `non_match_results` and `match_results` and return the non_matched results in 
+11. Check if there are any results in `non_match_results` and `match_results` and return the non_matched results in 
 self.results
 
 
