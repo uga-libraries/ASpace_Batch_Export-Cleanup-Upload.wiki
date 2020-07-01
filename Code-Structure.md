@@ -734,7 +734,7 @@ This is because lxml roots return bytes objects.
 all the records in the user specified source folder (source_eads by default)
 
 
-# setup.py
+# defaults_setup.py
 This script creates the default folders for exporting records as well as defaults.json file. The folders generated
 by this script include: clean_eads, source_eads, source_labels, source_marcs, and source_pdfs. These folders are 
 created at the same level as the script that creates them, as well as defaults.json.
