@@ -690,7 +690,7 @@ it in UTF-8.
 
 ## cleanup_eads()
 This function iterates through all the files located in source_eads, uses the lxml
-package to parse the file into an lxml element, passes the lxml elemnent through the
+package to parse the file into an lxml element, passes the lxml element through the
 EADRecord class, runs the clean suite against the lxml element, then writes it
 to a file in our clean_eads folder.
 
