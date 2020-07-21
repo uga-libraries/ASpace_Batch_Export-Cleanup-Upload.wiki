@@ -35,6 +35,8 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### EAD Export Options
+![EAD_export_options-001](https://user-images.githubusercontent.com/62658840/88101908-b9109680-cb6c-11ea-9f2e-8b8740b26a65.png)
+
 This button allows the user to customize how they would like the EAD records to 
 be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup
 process on the exported EAD.xml records.
@@ -49,6 +51,8 @@ process on the exported EAD.xml records.
    8. Set clean ASpace output folder
 
 #### Cleanup Options
+![EAD_cleanup_options-001](https://user-images.githubusercontent.com/62658840/88101939-c594ef00-cb6c-11ea-95e9-1762f337f0c7.png)
+
 This button allows the user to select what sorts of cleanup they would like the 
 EAD record to run through. The default is set to all.
 
@@ -83,6 +87,7 @@ EAD record to run through. The default is set to all.
 
 ## XTF Frame
 ![xtf-001](https://user-images.githubusercontent.com/62658840/83671923-74707200-a5a3-11ea-9bd0-5dc7f04e8b48.gif)
+
 Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
 
 ### Upload
@@ -98,6 +103,7 @@ You can also select different options for the upload, including:
 This button will take the Indexer file the user entered in the XTF Indexer Path field and run a command line to re-index any new or changed records. The commands run are **`-index -default`**
 
 ### XTF Options
+![XTF_options-001](https://user-images.githubusercontent.com/62658840/88101973-d5acce80-cb6c-11ea-8d98-3eef6d01d8dc.png)
 
 1. Re-index changed records upon upload (default is true)
 2. Select source folder of records
@@ -115,8 +121,9 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### MARCXML Export Options
-Allows user to specify options on how to export their MARCXML and what folder
-they want the records saved in.
+![marcxml_export_options-001](https://user-images.githubusercontent.com/62658840/88102016-e4938100-cb6c-11ea-80ee-03172ca548fd.JPG)
+
+Allows user to specify options on how to export their MARCXML and what folder they want the records saved in.
 
    1. Include unpublished components (default is false)
    2. Open output folder on export (default is false)
@@ -128,6 +135,7 @@ Open the folder where MARCXML files are being exported to.
 
 ## Container Labels Screen
 ![contlabels-001](https://user-images.githubusercontent.com/62658840/83671869-5dca1b00-a5a3-11ea-8625-e14a753c1486.gif)
+
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -159,6 +167,8 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### PDF Export Options
+![pdf_export_options-001](https://user-images.githubusercontent.com/62658840/88102063-f412ca00-cb6c-11ea-9b3a-9745db2b1b43.PNG)
+
 This button allows the user to customize how they would like the PDF records to 
 be exported. This includes setting the output folder for exports.
 
@@ -191,3 +201,9 @@ Open the folder where PDF files are being exported to.
    5. Change EAD Export Options - same as [EAD Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#ead-export-options) button above
    6. Change MARCXML Export Options - same as [MARCXML Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#marcxml-export-options) button above
    7. Change PDF Export Options - same as [PDF Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#pdf-export-options) button above
+
+### Help
+<img width="400" alt="Menu_Options-Help-001" src="https://user-images.githubusercontent.com/62658840/88102121-0bea4e00-cb6d-11ea-9112-e41620d721ea.png">
+
+   1. User Manual - opens a new tab in your browser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) page
+   2. About - shows what version of the program you are running and the "Check Github" button sends them to the [Github repo](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload) page
