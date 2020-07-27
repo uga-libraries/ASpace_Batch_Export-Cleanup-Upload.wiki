@@ -9,8 +9,7 @@
 
 1. Install Python 3 on your computer. You can find the latest versions of Python 3 here: https://www.python.org/downloads/mac-osx/
 2. Download the [repo](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload.git) using the green Code button on the top right corner of the repo. After downloading, go to the file and move it wherever you want it placed and unzip the downloaded file.
-3. Open your terminal and navigate to the unzipped folder. Run the command: `pip install -r requirements.txt`.
+3. Open your terminal and navigate to the unzipped folder. Run the command: `pip3 install -r requirements.txt`.
 4. After installing requirements, run the command: `python3 as_xtf_GUI.py`. This will start the program.
-4. Follow the on-screen instructions.
 5. The [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) walking you 
 through the program and its features can be found on the Wiki page.
