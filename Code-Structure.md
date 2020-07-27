@@ -11,16 +11,20 @@ to it, the setup code and the _while_ loop.
 
 ### Steps
 #### Setup Code
-sg.ChangeLookAndFeel() changes the theme of the GUI (colors, button styles, etc.).
+sg.theme() changes the theme of the GUI (colors, button styles, etc.).
 
 1. as_username (str): user's ArchivesSpace username
 2. as_password (str): user's ArchivesSpace password
 3. as_api (str): the ArchivesSpace API URL
 4. close_program (bool): if a user exits the popup, this will return true and end run_gui()
 5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
-version (str): the current version of ArchivesSpace
-6. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key           and id # as it's value
-7. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
+6. asp_version (str): the current version of ArchivesSpace
+7. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key           and id # as it's value
+8. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
+
+`if close_program_as is True` - if a user closes the initial popup, the program will exit without error
+
+`if asp_version in pdf_broken` - if the `asp_version` matches any of those listed in `pdf_broken` list, then `asp_pdf_api` is set as False, otherwise true. This enables/disables a warning message displayed to a user in `pdf_layout`
 
 rid_box_len (int): sets the length of the Resource Identifier text box in the GUI
 
@@ -33,28 +37,23 @@ rid_box_len (int): sets the length of the Resource Identifier text box in the GU
 5. xtf_indexer_path (str): the path (file) where the website indexer is located
 6. close_program (bool): if a user exits the popup, this will return true and end run_gui()
 
-`cleanup_default` and `cleanup_options` store the options if a user wants to specify what cleanup operations to run through cleanup.py.
+Set `xtf_login_menu_button` (str)  and `xtf_opt_button` (str) - this sets the values as specific strings. If XTF is __not__ enabled, then an "!" is added to the front of the string, which in PySimpleGUI disables the buttons from being displayed. Otherwise, display the buttons 
+
+`cleanup_default` (list) and `cleanup_options` (list) store the options if a user wants to specify what cleanup operations to run through cleanup.py.
 
 #### GUI Layouts
 `menu_def` sets the options for the toolbar menu.
-`if xtf_version is False:` - if the user does not want XTF features displayed, then the following removes XTF features from the top menu
 
-`ead_layout`, `xtf_layout`, `marc_layout`, `contlabel_layout`, `pdf_layout` 
-all set the various layouts for their respective screens.
+`ead_layout` (list), `xtf_layout` (list), `marc_layout` (list), `contlabel_layout` (list), `pdf_layout` (list) all set the various layouts for their respective screens.
 
-`simple_layout_col1` and `simple_layout_col2` divide the layout into two columns, the first being defined with the
-multiline input for resource identifiers, the second defining the above export layouts and Output console.
+`simple_layout_col1` (list) and `simple_layout_col2` (list) divide the layout into two columns, the first being defined with the multiline input for resource identifiers, the second defining the above export layouts and Output console.
 
-`layout_simple` sets the layout for the GUI.
+`layout_simple` (list) sets the layout for the GUI.
 
-`window_simple` sets the window for the main screen. Any variable with _window follows the
-same logic.
+`window_simple` (PySimpleGUI class) sets the window for the main screen. Any variable with _window follows the same logic.
 
 #### while loop
-The way the loop works is that the program "reads" the Window we made above in the setup code
-and returns events and values (`event_simple` and `values_simple`). If a user clicks a button
-with a specific key as outlined in the layout, that is acted upon under the following
-`if` statements.
+The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (`event_simple` and `values_simple`). If a user clicks a button with a specific key as outlined in the layout, that is acted upon under the following `if` statements.
 
 There are _31_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
@@ -63,8 +62,7 @@ for the user.
 3. `if event_simple == "_EXPORT_MARCXML_RAD_":` This sets the screen to the MARCXML layout
 4. `if event_simple == "_EXPORT_PDF_RAD_":` This sets the screen to the PDF layout
 5. `if event_simple == "_EXPORT_CONTLABS_RAD_":` This sets the screen to the Container Label layout
-6. `if event_simple == "_REPO_DEFAULT_":` This is the 'Save Repository as Default' button, which saves the 
-user's chosen repository as default in defaults.json.
+6. `if event_simple == "_REPO_DEFAULT_":` This is the 'SAVE' button, which saves the user's chosen repository as default in defaults.json.
 7. `if event_simple == "_EXPORT_EAD_":` - This activates searching ASpace, exporting, and 
 cleaning the EAD.xml files. Under this are `if values_simple["_OPEN_RAW_"] is True:`, which
 checks if the user selected the "Open raw ASpace exports" checkbox.
@@ -103,9 +101,7 @@ source_eads. Outlined in the toolbar menu (File)
 (Edit)
 26. `if event_simple == 'Change XTF Login Credentials':` - runs the function `get_xtf_log()`
 to set XTF login credentials. Outlined in the toolbar menu (Edit)
-27. `if event_simple == "About":` - displays a popup (really another window) describing info
-about the program version. Users can select the Check Github button, which will open a 
-browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
+27. `if event_simple == "About":` - displays a popup (really another window) describing info about the program version. Users can select the Check Github button, which will open a browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
 28. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
 29. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
 (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute 
@@ -128,7 +124,7 @@ Gets a user's ArchiveSpace credentials.
 3. as_api (str): the ArchivesSpace API URL
 4. close_program (bool): if a user exits the popup, this will return true and end run_gui()
 5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
-6. version (str): the current version of ArchivesSpace
+6. asp_version (str): the current version of ArchivesSpace
 7. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key and id # as it's value
 8. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
 
@@ -230,8 +226,10 @@ default
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
 sends them to as_export.py to `fetch_results()` and `export_ead()`.
 
-It first checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
-called `resources`.
+`export_counter` (int): counts the number of times a successful export is carried out. This number is printed at the end of the function
+
+`if "," in input_ids` - checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
+called `resources`. Otherwise, add resource identifiers to the `resources` list via splitlines
 
 #### for input_id in resources:
 The for loop begins by iterating through each user input as created in the resources list above. 
@@ -317,8 +315,10 @@ default
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
 sends them to as_export.py to `fetch_results()` and `export_marcxml()`.
 
-It first checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
-called `resources`.
+`export_counter` (int): counts the number of times a successful export is carried out. This number is printed at the end of the function
+
+`if "," in input_ids` - checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
+called `resources`. Otherwise, add resource identifiers to the `resources` list via splitlines
 
 #### for input_id in resources:
 The for loop begins by iterating through each user input as created in the resources list above. 
@@ -361,8 +361,10 @@ default
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
 sends them to as_export.py to `fetch_results()` and `export_pdf()`.
 
-It first checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
-called `resources`.
+`export_counter` (int): counts the number of times a successful export is carried out. This number is printed at the end of the function
+
+`if "," in input_ids` - checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
+called `resources`. Otherwise, add resource identifiers to the `resources` list via splitlines
 
 #### for input_id in resources:
 The for loop begins by iterating through each user input as created in the resources list above. 
@@ -408,8 +410,10 @@ default
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
 sends them to as_export.py to `fetch_results()` and `export_labels()`.
 
-It first checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
-called `resources`.
+`export_counter` (int): counts the number of times a successful export is carried out. This number is printed at the end of the function
+
+`if "," in input_ids` - checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
+called `resources`. Otherwise, add resource identifiers to the `resources` list via splitlines
 
 #### for input_id in resources:
 The for loop begins by iterating through each user input as created in the resources list above. 
