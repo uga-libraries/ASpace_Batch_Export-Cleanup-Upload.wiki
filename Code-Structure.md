@@ -26,7 +26,7 @@ sg.theme() changes the theme of the GUI (colors, button styles, etc.).
 
 `if asp_version in pdf_broken` - if the `asp_version` matches any of those listed in `pdf_broken` list, then `asp_pdf_api` is set as False, otherwise true. This enables/disables a warning message displayed to a user in `pdf_layout`
 
-rid_box_len (int): sets the length of the Resource Identifier text box in the GUI
+`rid_box_len` (int): sets the length of the Resource Identifier text box in the GUI
 
 `if xtf_version is True` - if a user on the first ASpace credentials popup indicates they want XTF features, then load the following variables using get_xtf_log()
 
