@@ -617,7 +617,7 @@ export a .pdf file of a specific resource record.
         1. `'include_unpublished': False` - doesn't include unpublished portions of the resource
         2. `'include_daos': True` - include digital objects
         3. `'numbered_cs': True` - include numbered container levels
-        4. `'print_pdf': False` - do not export resource as pdf 
+        4. `'print_pdf': True` - exports resource as PDF 
         5. `'ead3': False` - do not use EAD3 schema, instead defaults to EAD2002
 2. `if request_ead.status_code == 200:` - check if request was successful
     1. Assign .pdf to the end of self.filepath
