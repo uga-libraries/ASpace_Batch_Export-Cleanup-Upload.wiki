@@ -117,6 +117,12 @@ Gets a user's ArchiveSpace credentials.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. xtf_checkbox (bool, optional): user input that is used to display XTF-related features in the GUI
+3. as_un (str, optional): None  # user's ArchivesSpace username
+4. as_pw (str, optional): None  # user's ArchivesSpace password
+5. as_ap (str, optional): None  # the ArchivesSpace API URL
+6. as_client (ASnake.client object, optional): None  # the ArchivesSpace ASnake client for accessing and connecting to the API
+7. as_repos (dict, optional): None  # contains info on all the repositories for an ArchivesSpace instance, including name as the key and id # as it's value
+8. xtf_ver (bool, optional): None  # user indicated value whether they want to display xtf features in the GUI
 
 ### Returns
 1. as_username (str): user's ArchivesSpace username
@@ -135,12 +141,12 @@ to authenticate and stay connected to ArchivesSpace. Documentation for ASnake ca
 https://archivesspace-labs.github.io/ArchivesSnake/html/index.html
 
 #### Setup Code
-    as_username = None # ArchivesSpace credentials to to be set later in the function
-    as_password = None # ArchivesSpace credentials to to be set later in the function
-    as_api = None
-    client = None
+    as_username = as_un - optional parameter
+    as_password = as_pw
+    as_api = as_ap
+    client = as_client
     asp_version = None # ArchivesSpace version
-    repositories = {"Search Across Repositories (Sys Admin Only)": None}
+    repositories = if the optional parameter `as_repos` is not fulfilled (using login for program start), set value as {"Search Across Repositories      (Sys Admin Only)": None}, if it is fulfilled (user changing login credentials within program), use `as_repos`
     xtf_version = True # checkbox for using XTF features set to true
     save_button_asp = "" - set to either " Save and Continue " or " Save and Close " depending on login or in-program window. It changes the language of the save button.
     window_asplog_active = True  # To help break from the login verification while loop
@@ -155,14 +161,9 @@ to True.
 It sets the columns for the layout, the layout, and the window.
 
 #### while window_asplog_active is True
-The way the loop works is that the program "reads" the Window we made above in the setup code and 
-returns events and values (event_log and values_log). The window takes the inputs 
-provided by the user using `as_username = values_log["_ASPACE_UNAME_"]` for instance.
+The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (event_log and values_log). The window takes the inputs provided by the user using `as_username = values_log["_ASPACE_UNAME_"]` for instance.
 
-The try, except statement tries to authorize the user using the ArchivesSpace ASnake
-client, which is a package for handling API requests to ArchivesSpace. If it fails to 
-authenticate, a popup is generated saying the credentials are incorrect. The cycle continues
-until the credentials are correct, or the user exits out of the login window.
+The try, except statement tries to authorize the user using the ArchivesSpace ASnake client, which is a package for handling API requests to ArchivesSpace. If it fails to authenticate, a popup is generated saying the credentials are incorrect. The cycle continues until the credentials are correct, or the user exits out of the login window.
 
 
 ## get_xtf_log()
@@ -170,6 +171,11 @@ Gets a user's XTF credentials.
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. login (bool): determines whether window is on initial popup or within program. It changes the language of the save button
+3. xtf_un (object, optional): None  # user's XTF username
+4. xtf_pw (object, optional): None  # user's XTF password
+5. xtf_ht (object, optional): None  # the host URL for the XTF instance
+6. xtf_rp (object, optional): None  # the path (folder) where a user wants their data to be stored on the XTF host
+7. xtf_ip (object, optional): None  # the path (file) where the website indexer is located
 
 ### Returns
 1. xtf_username (str) 
@@ -183,11 +189,12 @@ Gets a user's XTF credentials.
 This function gets a user's XTF credentials. There are 3 components to it, the setup code,
 correct_creds while loop, and window_xtflog_active while loop.
 #### Setup Code
-    xtf_username = None # XTF credentials to to be set later in the function
-    xtf_password = None # XTF credentials to to be set later in the function
-    xtf_host = None
-    xtf_remote_path = None 
-    xtf_indexer_path = None 
+    xtf_username = xtf_un # XTF credentials to to be set later in the function
+    xtf_password = xtf_pw # XTF credentials to to be set later in the function
+    xtf_host = xtf_ht
+    xtf_remote_path = xtf_rp 
+    xtf_indexer_path = xtf_ip
+    save_button_xtf = if login is true (a user starting the program), then assign the string "Save and Continue" to act as the button dialog in the GUI. Else, set as "Save and Exit"
     window_xtflog_active = True # To help break out of the GUI while loop
     correct_creds = False # To help break from the login verification while loop
     close_program = False # If a user hits the X button, it passes that on to the run_gui() function which closes the
@@ -555,8 +562,7 @@ This function handles exporting EAD.xml files from ArchivesSpace. The steps for 
 function are as follows:
 
 ### Steps
-1. Run a client.get (similar to request.get) to make a call to the ArchivesSpace API to
-export an EAD.xml file of a specific resource record.
+1. Within a try, except statement, try to run a client.get (similar to request.get) to make a call to the ArchivesSpace API to export an EAD.xml file of a specific resource record.
     1. In the ArchivesSpace API, we use the endpoint 
     'repositories/{}/resource_descriptions/{}.xml' as documented here:
      https://archivesspace.github.io/archivesspace/api/#get-an-ead-representation-of-a-resource
