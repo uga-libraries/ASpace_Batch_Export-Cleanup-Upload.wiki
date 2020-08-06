@@ -141,7 +141,7 @@ to authenticate and stay connected to ArchivesSpace. Documentation for ASnake ca
 https://archivesspace-labs.github.io/ArchivesSnake/html/index.html
 
 #### Setup Code
-    as_username = as_un - optional parameter
+    as_username = as_un
     as_password = as_pw
     as_api = as_ap
     client = as_client
