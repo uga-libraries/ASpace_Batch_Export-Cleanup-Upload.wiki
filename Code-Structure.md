@@ -436,7 +436,7 @@ For the singular result that matched, it is run against the class method `export
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
 
-## upload_filex_xtf()
+## upload_files_xtf()
 Uploads files to XTF
 ### Parameters
 1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
