@@ -55,7 +55,7 @@ Set `xtf_login_menu_button` (str)  and `xtf_opt_button` (str) - this sets the va
 #### while loop
 The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (`event_simple` and `values_simple`). If a user clicks a button with a specific key as outlined in the layout, that is acted upon under the following `if` statements.
 
-There are _31_ `if` statements in the while loop:
+There are _34_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
 for the user.
 2. `if event_simple == "_EXPORT_EAD_RAD_":` This sets the screen to the EAD layout
@@ -63,52 +63,53 @@ for the user.
 4. `if event_simple == "_EXPORT_PDF_RAD_":` This sets the screen to the PDF layout
 5. `if event_simple == "_EXPORT_CONTLABS_RAD_":` This sets the screen to the Container Label layout
 6. `if event_simple == "_REPO_DEFAULT_":` This is the 'SAVE' button, which saves the user's chosen repository as default in defaults.json.
-7. `if event_simple == "_EXPORT_EAD_":` - This activates searching ASpace, exporting, and 
-cleaning the EAD.xml files. Under this are `if values_simple["_OPEN_RAW_"] is True:`, which
-checks if the user selected the "Open raw ASpace exports" checkbox.
-8. `if event_simple == "_EAD_OPTIONS_" or event_simple == "Change EAD Export Options":` This is the 'EAD Export
+7. `if event_simple == "_EXPORT_EAD_":` - This activates searching ASpace, exporting, and cleaning the EAD.xml files. Under this are `if values_simple["_OPEN_RAW_"] is True:`, which checks if the user selected the "Open raw ASpace exports" checkbox.
+8. `if event_simple == EAD_EXPORT_THREAD` - This checks if the EAD export thread returned an event, in which case, re-enable export buttons
+on all screens
+9. `if event_simple == "_EAD_OPTIONS_" or event_simple == "Change EAD Export Options":` This is the 'EAD Export
 Options' button.
-9. `if event_simple == "Change EAD Cleanup Defaults" or event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users can change the operations of cleanup.py script. Outlined in the toolbar menu (Edit)
-10. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
+10. `if event_simple == "Change EAD Cleanup Defaults" or event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users can change the operations of cleanup.py script. Outlined in the toolbar menu (Edit)
+11. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
 Cleaned EAD Folder' button. Opens clean_eads folder. Outlined in the toolbar menu
-11. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
+12. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
 'Open Raw ASpace Exports' button. Opens the source_eads folder. Outlined in the toolbar menu and button
-12. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
+13. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
 MARCXML files in the default folder or folder specified by the user
-13. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
+14. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-14. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
+15. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
 button 'MARCXML Export Options'
-15. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
+16. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
 PDF files in the default folder or folder specified by the user
-16. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
+17. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-17. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
+18. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
 button 'PDF Export Options'
-18. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
+19. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
 container label (.tsv) files in the default folder or folder specified by the user
-19. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
+20. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
 container label folder or folder as specified by the user
-20. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
-21. `if event_simple == "_CONTOPT_HELP_":` - Opens a new tab in a user's browser to the Github Wiki/User Manual section
-22. `if event_simple == "Clear Cleaned EAD Folder":` - deletes all files in clean_eads. 
+21. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
+22. `if event_simple == "_CONTOPT_HELP_":` - Opens a new tab in a user's browser to the Github Wiki/User Manual section
+23. `if event_simple == "Clear Cleaned EAD Folder":` - deletes all files in clean_eads. 
 Outlined in the toolbar menu (File)
-23. `if event_simple == "Clear Raw ASpace Export Folder":` - deletes all files in 
+24. `if event_simple == "Clear Raw ASpace Export Folder":` - deletes all files in 
 source_eads. Outlined in the toolbar menu (File)
-24. `if event_simple == "Reset Defaults":` - will reset a user's default settings such as folders, options, login credentials
-25. `if event_simple == "Change ASpace Login Credentials":` - runs the function 
-`get_aspace_log()` to set ArchivesSpace login credentials. Outlined in the toolbar menu 
-(Edit)
-26. `if event_simple == 'Change XTF Login Credentials':` - runs the function `get_xtf_log()`
+25. `if event_simple == "Reset Defaults":` - will reset a user's default settings such as folders, options, login credentials
+26. `if event_simple == "Change ASpace Login Credentials":` - runs the function `get_aspace_log()` to set ArchivesSpace login credentials. 
+Outlined in the toolbar menu (Edit)
+27. `if event_simple == 'Change XTF Login Credentials':` - runs the function `get_xtf_log()`
 to set XTF login credentials. Outlined in the toolbar menu (Edit)
-27. `if event_simple == "About":` - displays a popup (really another window) describing info about the program version. Users can select the Check Github button, which will open a browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
-28. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
-29. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup 
-(window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute 
-an indexing of the most recent files to be uploaded
-30. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+28. `if event_simple == "About":` - displays a popup (really another window) describing info about the program version. Users can select the Check Github button, which will open a browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
+29. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
+30. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute an indexing of the most recent files to be uploaded
+31. `if event_simple == XTF_UPLOAD_THREAD:` - This checks if the XTF upload thread returned an event and if so, re-enable Upload and Index 
+Changed Records buttons
+32. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+33. `if event_simple == XTF_INDEX_THREAD:` - This checks if the XTF index thread returned an event and if so, re-enable the Upload and Index
+Changed Records buttons
 This will NOT do a clean index, but only indexing the any changed or new files added to the XTF remote path
-31. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
+34. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
 options
 
 
@@ -251,6 +252,8 @@ For the singular result that matched, it is run against the class method `export
 if-else statement will determine if `self.error` is not none and print the error to the Output terminal. If no error
 is detected, it will ask whether or not the user selected to run cleanup.py on the exported records and if the user
 wants to keep the raw ASpace EAD exports.
+
+`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_ead_options()
@@ -433,11 +436,46 @@ For the singular result that matched, it is run against the class method `export
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
 
+## upload_filex_xtf()
+Uploads files to XTF
+### Parameters
+1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
+2. xtf_hostname (str): the host URL for the XTF instance
+3. xtf_username (str): user's XTF username
+4. xtf_password (str): user's XTF password
+6. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+7. values_upl (dict?): the GUI values a user chose when selecting files to upload to XTF
+8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+
+### Steps
+1. Initialize a RemoteClient class in xtf_upload.py
+2. Fetch the local files locations as a list
+3. Upload files using xtf_upload.py's bulk_upload() function
+4. If the user selected a re-index to run: use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
+5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+
+## index_xtf()
+Runs a re-index of all changed or new files in XTF. It is not a clean re-index.
+
+### Parameters
+1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
+2. xtf_hostname (str): the host URL for the XTF instance
+3. xtf_username (str): user's XTF username
+4. xtf_password (str): user's XTF password
+6. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+
+### Steps
+1. Initialize a RemoteClient class in xtf_upload.py
+2. Use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
+3. `gui_window.write_event_value('-XTFIND_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+
 ## get_xtf_options()
 Set options for uploading and re-indexing records to XTF.
 ### Parameters
-1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
-default
+1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 
 This function allows a user to select what options they want when uploading and re-indexing records in XTF. These
 options include:
