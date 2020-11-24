@@ -55,7 +55,7 @@ Set `xtf_login_menu_button` (str)  and `xtf_opt_button` (str) - this sets the va
 #### while loop
 The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (`event_simple` and `values_simple`). If a user clicks a button with a specific key as outlined in the layout, that is acted upon under the following `if` statements.
 
-There are _34_ `if` statements in the while loop:
+There are _33_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
 for the user.
 2. `if event_simple == "_EXPORT_EAD_RAD_":` This sets the screen to the EAD layout
@@ -64,33 +64,32 @@ for the user.
 5. `if event_simple == "_EXPORT_CONTLABS_RAD_":` This sets the screen to the Container Label layout
 6. `if event_simple == "_REPO_DEFAULT_":` This is the 'SAVE' button, which saves the user's chosen repository as default in defaults.json.
 7. `if event_simple == "_EXPORT_EAD_":` - This activates searching ASpace, exporting, and cleaning the EAD.xml files. Under this are `if values_simple["_OPEN_RAW_"] is True:`, which checks if the user selected the "Open raw ASpace exports" checkbox.
-8. `if event_simple == EAD_EXPORT_THREAD` - This checks if the EAD export thread returned an event, in which case, re-enable export buttons
-on all screens
-9. `if event_simple == "_EAD_OPTIONS_" or event_simple == "Change EAD Export Options":` This is the 'EAD Export
+8. `if event_simple == "_EAD_OPTIONS_" or event_simple == "Change EAD Export Options":` This is the 'EAD Export
 Options' button.
-10. `if event_simple == "Change EAD Cleanup Defaults" or event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users can change the operations of cleanup.py script. Outlined in the toolbar menu (Edit)
-11. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
+9. `if event_simple == "Change EAD Cleanup Defaults" or event_simple == "Change Cleanup Defaults":` - activates a popup (window) where users can change the operations of cleanup.py script. Outlined in the toolbar menu (Edit)
+10. `if event_simple == "_OPEN_CLEAN_B_" or event_simple == 'Open Cleaned EAD Folder':` - This is the 'Open
 Cleaned EAD Folder' button. Opens clean_eads folder. Outlined in the toolbar menu
-12. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
+11. `if event_simple == "_OPEN_RAW_EXPORTS_" or event_simple == "Open RAW ASpace Exports":` - This is the
 'Open Raw ASpace Exports' button. Opens the source_eads folder. Outlined in the toolbar menu and button
-13. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
+12. `if event_simple == "_EXPORT_MARCXML_":` This activates searching ASpace, exporting, and placing 
 MARCXML files in the default folder or folder specified by the user
-14. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
+13. `if event_simple == "_OPEN_MARC_DEST_":` This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-15. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
+14. `if event_simple == "_MARCXML_OPTIONS_" or event_simple == "Change MARCXML Export Options":` - This is the
 button 'MARCXML Export Options'
-16. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
+15. `if event_simple == "_EXPORT_PDF_":` - This activates searching ASpace, exporting, and placing 
 PDF files in the default folder or folder specified by the user
-17. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
+16. `if event_simple == "_OPEN_PDF_DEST_":` - This is the 'Open Output' button and will open the default
 MARCXML folder or folder as specified by the user
-18. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
+17. `if event_simple == "_PDF_OPTIONS_" or event_simple == "Change PDF Export Options":` - This is the
 button 'PDF Export Options'
-19. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
+18. `if event_simple == "_EXPORT_LABEL_":` - This activates searching ASpace, exporting, and placing 
 container label (.tsv) files in the default folder or folder specified by the user
-20. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
+19. `if event_simple == "_OPEN_LABEL_DEST_":` - This is the 'Open Output' button and will open the default
 container label folder or folder as specified by the user
-21. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
-22. `if event_simple == "_CONTOPT_HELP_":` - Opens a new tab in a user's browser to the Github Wiki/User Manual section
+20. `if event_simple == "_OUTPUT_DIR_LABEL_INPUT_":` - This is the folder where container label files are exported
+21. `if event_simple == "_CONTOPT_HELP_":` - Opens a new tab in a user's browser to the Github Wiki/User Manual section
+22. `if event_simple == EAD_EXPORT_THREAD or event_simple == MARCXML_EXPORT_THREAD or event_simple == PDF_EXPORT_THREAD or event_simple == CONTLABEL_EXPORT_THREAD:` - This checks if the EAD, MARCXML, PDF, or Container Label export threads returned an event, in which case, re-enable export buttons on all screens
 23. `if event_simple == "Clear Cleaned EAD Folder":` - deletes all files in clean_eads. 
 Outlined in the toolbar menu (File)
 24. `if event_simple == "Clear Raw ASpace Export Folder":` - deletes all files in 
@@ -103,14 +102,12 @@ to set XTF login credentials. Outlined in the toolbar menu (Edit)
 28. `if event_simple == "About":` - displays a popup (really another window) describing info about the program version. Users can select the Check Github button, which will open a browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
 29. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
 30. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute an indexing of the most recent files to be uploaded
-31. `if event_simple == XTF_UPLOAD_THREAD:` - This checks if the XTF upload thread returned an event and if so, re-enable Upload and Index 
-Changed Records buttons
-32. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
-33. `if event_simple == XTF_INDEX_THREAD:` - This checks if the XTF index thread returned an event and if so, re-enable the Upload and Index
+31. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+32. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
+options
+33. `if event_simple == XTF_INDEX_THREAD or event_simple == XTF_UPLOAD_THREAD:` - This checks if the XTF upload and index threads return an event and if so, re-enable the Upload and Index
 Changed Records buttons
 This will NOT do a clean index, but only indexing the any changed or new files added to the XTF remote path
-34. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
-options
 
 
 ## get_aspace_log()
