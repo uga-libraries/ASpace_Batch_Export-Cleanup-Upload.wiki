@@ -181,9 +181,9 @@ Open the folder where PDF files are being exported to.
 ### File
 <img width="400" alt="Menu_Options-File-002" src="https://user-images.githubusercontent.com/62658840/84822685-1902a300-afeb-11ea-9d04-8073515dfc00.png">
 
-   1. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are -     not cleaned records
+   1. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are - not cleaned records
    2. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
-   3. Reset Defaults - Resets the settings for all available options, including folder locations
+   3. Reset Defaults - Resets the settings for all available options, including folder locations. You have to restart the program to reset defaults.
    5. Exit - exits the program
 
 ### Edit
