@@ -22,11 +22,8 @@ Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD f
 
 
 ## EAD Screen
-![homepage-ead-003](https://user-images.githubusercontent.com/62658840/83671684-1cd20680-a5a3-11ea-96c5-6847d47547ab.gif)
-On the top right contains 4 radio buttons where users can select
-what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
-repository they would like to export from. The default is Search Across Repositories, but you can save a different
-repository clicking on the "SAVE" button. 
+![ead_screen-v11](https://user-images.githubusercontent.com/62658840/100744058-35cd4000-33ab-11eb-8ed3-677826d5ec84.gif)
+On the top right contains 4 radio buttons where users can select what export option they would like to use. The default is set to EAD. Additionally, a user must select which  repository they would like to export from. The default is Search Across Repositories, but you can save a different repository clicking on the "SAVE" button. 
 
 
 There are 3 sections of options:
@@ -37,9 +34,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 #### EAD Export Options
 ![EAD_export_options-001](https://user-images.githubusercontent.com/62658840/88101908-b9109680-cb6c-11ea-9f2e-8b8740b26a65.png)
 
-This button allows the user to customize how they would like the EAD records to 
-be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup
-process on the exported EAD.xml records.
+This button allows the user to customize how they would like the EAD records to  be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup process on the exported EAD.xml records.
 
    1. Include unpublished components (default is false)
    2. Include digital objects (default is true)
@@ -86,7 +81,7 @@ EAD record to run through. The default is set to all.
    folder in the EAD Export Options
 
 ## XTF Frame
-![xtf-001](https://user-images.githubusercontent.com/62658840/83671923-74707200-a5a3-11ea-9bd0-5dc7f04e8b48.gif)
+![xtf_screen-v11](https://user-images.githubusercontent.com/62658840/100744217-77f68180-33ab-11eb-9806-206115e584ac.gif)
 
 Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
 
@@ -110,7 +105,7 @@ This button will take the Indexer file the user entered in the XTF Indexer Path 
 3. Change XTF Login Credentials - button that opens the XTF popup window
 
 ## MARCXML Screen
-![marcxml-001](https://user-images.githubusercontent.com/62658840/83671823-4c810e80-a5a3-11ea-8e8f-1f14849ee08f.gif)
+![marcxml_screen-v11](https://user-images.githubusercontent.com/62658840/100744249-86449d80-33ab-11eb-9d7a-27e781314e95.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -134,7 +129,7 @@ Open the folder where MARCXML files are being exported to.
 
 
 ## Container Labels Screen
-![contlabels-001](https://user-images.githubusercontent.com/62658840/83671869-5dca1b00-a5a3-11ea-8625-e14a753c1486.gif)
+![contlabel_screen-v11](https://user-images.githubusercontent.com/62658840/100744279-92c8f600-33ab-11eb-941a-4ea13d64dfcd.gif)
 
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
@@ -154,7 +149,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ## PDF Screen
 !WARNING! - This feature is only compatible with ArchivesSpace version 2.8.0 or 2.5.1 and below. Versions 2.6 - 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
-
+![pdf_screen-v11](https://user-images.githubusercontent.com/62658840/100744318-a2483f00-33ab-11eb-8cdb-52ba66a4a256.gif)
 
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
