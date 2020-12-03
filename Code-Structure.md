@@ -255,7 +255,7 @@ if-else statement will determine if `self.error` is not none and print the error
 is detected, it will ask whether or not the user selected to run cleanup.py on the exported records and if the user
 wants to keep the raw ASpace EAD exports.
 
-`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_ead_options()
@@ -342,6 +342,8 @@ are added to `self.result` and printed.
 For the singular result that matched, it is run against the class method `export_marcxml()`. If any errors are caught,
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
+`gui_window.write_event_value('-MARCXML_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
 
 ## get_marc_options()
 Write the options selected to the defaults.json file.
@@ -388,6 +390,8 @@ are added to `self.result` and printed.
 For the singular result that matched, it is run against the class method `export_pdf()`. If any errors are caught,
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
+`gui_window.write_event_value('-PDF_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
 
 ## get_pdf_options()
 Write the options selected to the defaults.json file.
@@ -425,6 +429,8 @@ sends them to as_export.py to `fetch_results()` and `export_labels()`.
 `if "," in input_ids` - checks for commas or newlines in the Resource Identifier box and splits the input and adds it to a list
 called `resources`. Otherwise, add resource identifiers to the `resources` list via splitlines
 
+`gui_window.write_event_value('-CONTLABEL_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
 #### for input_id in resources:
 The for loop begins by iterating through each user input as created in the resources list above. 
 It then initializes a class instance of ASExport from as_export.py and runs the `fetch_results()`
@@ -454,7 +460,7 @@ Uploads files to XTF
 2. Fetch the local files locations as a list
 3. Upload files using xtf_upload.py's bulk_upload() function
 4. If the user selected a re-index to run: use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
-5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## index_xtf()
@@ -471,7 +477,7 @@ Runs a re-index of all changed or new files in XTF. It is not a clean re-index.
 ### Steps
 1. Initialize a RemoteClient class in xtf_upload.py
 2. Use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
-3. `gui_window.write_event_value('-XTFIND_THREAD-', (threading.current_thread().name,))` - This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+3. `gui_window.write_event_value('-XTFIND_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_xtf_options()
