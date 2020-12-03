@@ -1,6 +1,7 @@
 # as_xtf_GUI.py
-This file acts as the Graphics User Interface (GUI) for the program. It uses 
-PySimpleGUI and its dependencies. There are _15_ functions in the program.
+This file acts as the Graphics User Interface (GUI) for the program. It uses PySimpleGUI and its dependencies. There are _17_ functions in the file.
+
+`EAD_EXPORT_THREAD, MARCXML_EXPORT_THREAD = '-MARCXML_THREAD-', PDF_EXPORT_THREAD, CONTLABEL_EXPORT_THREAD, XTF_UPLOAD_THREAD, XTF_INDEX_THREAD` - these global variables act as the events for PySimpleGUI's threading feature - an example of which can be found here: [https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py)
 
 ## run_gui()
 This function handles the GUI operation as outlined by PySimpleGUI's guidelines. There are 2 components
@@ -11,6 +12,7 @@ to it, the setup code and the _while_ loop.
 
 ### Steps
 #### Setup Code
+gc.disable() disables garbage collection. The program re-enables gc when the while loop is running - this allows us to run multiple threads within the GUI to allow the user to interact with the GUI while background jobs are running (such as exports or uploads).
 sg.theme() changes the theme of the GUI (colors, button styles, etc.).
 
 1. as_username (str): user's ArchivesSpace username
@@ -54,6 +56,8 @@ Set `xtf_login_menu_button` (str)  and `xtf_opt_button` (str) - this sets the va
 
 #### while loop
 The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (`event_simple` and `values_simple`). If a user clicks a button with a specific key as outlined in the layout, that is acted upon under the following `if` statements.
+
+Note: gc.collect() re-enables garbage collection within the while loop, which allows the program to create multiple threads without experiencing fatal errors. Documentation for this issue can be found here: [https://pysimplegui.readthedocs.io/en/latest/#multiple-threads](https://pysimplegui.readthedocs.io/en/latest/#multiple-threads)
 
 There are _33_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
