@@ -13,6 +13,7 @@ to it, the setup code and the _while_ loop.
 ### Steps
 #### Setup Code
 gc.disable() disables garbage collection. The program re-enables gc when the while loop is running - this allows us to run multiple threads within the GUI to allow the user to interact with the GUI while background jobs are running (such as exports or uploads).
+
 sg.theme() changes the theme of the GUI (colors, button styles, etc.).
 
 1. as_username (str): user's ArchivesSpace username
