@@ -13,3 +13,6 @@
 4. After installing requirements, run the command: `python3 as_xtf_GUI.py`. This will start the program.
 5. The [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) walking you 
 through the program and its features can be found on the Wiki page.
+
+## A Note on XTF
+* In our testing, some users were having trouble logging in to our XTF instance. We solved this by adding individual's IP addresses to security protocols.
