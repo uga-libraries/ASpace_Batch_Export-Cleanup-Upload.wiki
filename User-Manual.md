@@ -19,6 +19,7 @@ Input your username, password, and the ArchivesSpace API URL. Use XTF Version - 
 <img width="800" alt="XTF_Login_Popup-002" src="https://user-images.githubusercontent.com/62658840/84824992-c1663680-afee-11ea-95f4-55cb3b93058c.jpg">
 
 Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
+* A note about establishing XTF credentials. In our testing, we were having trouble connecting users with the remote XTF space. We solved this by adding individual user's IP addresses to secure protocols. 
 
 
 ## EAD Screen
