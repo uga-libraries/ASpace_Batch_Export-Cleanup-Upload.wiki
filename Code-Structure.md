@@ -837,12 +837,12 @@ There have only been a few modifications to his program, including setting the o
 
 
 # defaults.json
-This file sets the default behavior for the GUI. This includes:
+This file sets the default inputs for the GUI. This includes:
 1. Setting the default folders for export and cleanup
-2. Setting the default options for users upon initial startup
+2. Setting the default options for users upon startup
 
 The GUI was designed to allow a user to save their preferred default behavior. These changes will be saved to 
 defaults.json and will be present when the user closes and re-opens the program.
 
 ## Resetting to Default
-Currently, if you want to reset your defaults, you can reset them through the GUI in the menu (File) or you must delete the file defaults.json and run as_XTF_GUI.py. This will initiate the setup.py script to run.
+If you want to reset your defaults, you can reset them through the GUI in the menu (File) or you must delete the file defaults.json and run as_XTF_GUI.py. This will initiate the setup.py script to run.
