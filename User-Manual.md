@@ -47,7 +47,7 @@ This button allows the user to customize how they would like the EAD records to 
    8. Set clean ASpace output folder
 
 #### Cleanup Options
-![EAD_cleanup_options-001](https://user-images.githubusercontent.com/62658840/88101939-c594ef00-cb6c-11ea-95e9-1762f337f0c7.png)
+![EAD_cleanup_options-002](https://user-images.githubusercontent.com/62658840/113931406-6c372380-97c0-11eb-897d-8aab46dc0629.PNG)
 
 This button allows the user to select what sorts of cleanup they would like the 
 EAD record to run through. The default is set to all.
@@ -63,15 +63,16 @@ EAD record to run through. The default is set to all.
    that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
    5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container
    element that does not already have a label attribute.
-   6. Delete Empty Containers - Searches an EAD.xml file for all container elements
+   6. Remove trailing . from langmaterial - Removes the ending period from the `<langmaterial>` element
+   7. Delete Empty Containers - Searches an EAD.xml file for all container elements
    and deletes any that are empty.
-   7. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
+   8. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
    a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
-   8. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
+   9. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
    Archivists' Toolkit unique identifier. Deletes that element.
-   9. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
-   10. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
-   11. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
+   10. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
+   11. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
+   12. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
    element with an empty `<ead>` element.
 
 ### Output
