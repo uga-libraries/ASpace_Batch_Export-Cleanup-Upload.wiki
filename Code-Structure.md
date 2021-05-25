@@ -755,21 +755,21 @@ would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5
 that include words such as circa, ca. approximately, etc.
 5. `add_label_attr()` - Adds the attribute `label="Mixed Materials"` to any container
 element that does not already have a label attribute.
-6. `delete_empty_containers()` - Searches an EAD.xml file for all container elements
+6. `strip_langmaterial()` - Removes the ending period on the <langmaterial> element.
+7. `delete_empty_containers()` - Searches an EAD.xml file for all container elements
 and deletes any that are empty.
-7. `update_barcode()` - This adds a `physloc` element to an element when a container has
+8. `update_barcode()` - This adds a `physloc` element to an element when a container has
 a label attribute. It takes an appended barcode to the label and makes it the value
 of the physloc tag.
-8. `remote_at_leftovers()` - Finds any unitid element with a type that includes an 
+9. `remove_at_leftovers()` - Finds any unitid element with a type that includes an 
 Archivists Toolkit unique identifier. Deletes that element.
-9. `count_xlinks()` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
+10. `remove_archon_ids()` - Finds any unitid element with an Archon unique identifier. Deletes that element.
+11. `count_xlinks()` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
 attributes.
-10. `clean_unused_ns()` - Removes any unused namespaces in the EAD.xml file.
-11. `clean_do_dec()` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
+12. `clean_unused_ns()` - Removes any unused namespaces in the EAD.xml file.
+13. `clean_do_dec()` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
 `<ead>` element.
-12. `clean_suite()` - Runs the above methods according to what the user specified
-in the custom_clean parameter. Will also add a doctype to the EAD.xml file and encode
-it in UTF-8.
+14. `clean_suite()` - Runs the above methods according to what the user specified in the custom_clean parameter. Will also add a doctype to the EAD.xml file and encode it in UTF-8.
 
 
 ## cleanup_eads()
@@ -863,7 +863,7 @@ This script is derived mostly from Todd Birchard in his article 'SSH & SCP in Py
 https://hackersandslackers.com/automate-ssh-scp-python-paramiko/
 
 There have only been a few modifications to his program, including setting the output for the function 
-`execute_commands()` to return an output string to print in as_XTF_GUI.py.
+`execute_commands()` to return an output string to print in as_XTF_GUI.py and getting rid of the SSH key requirement and validation functions.
 
 
 # defaults.json
