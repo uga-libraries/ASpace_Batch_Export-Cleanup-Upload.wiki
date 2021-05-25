@@ -47,33 +47,37 @@ This button allows the user to customize how they would like the EAD records to 
    8. Set clean ASpace output folder
 
 #### Cleanup Options
-![EAD_cleanup_options-002](https://user-images.githubusercontent.com/62658840/113931406-6c372380-97c0-11eb-897d-8aab46dc0629.PNG)
+![EAD_cleanup_options-003](https://user-images.githubusercontent.com/62658840/119537819-71dcce80-bd58-11eb-932b-6ec6daffc401.png)
 
 This button allows the user to select what sorts of cleanup they would like the 
 EAD record to run through. The default is set to all.
 
-   1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and
-   copies it to the `<eadid>` element.
-   2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and 
+   1. `add_eadid()` - Takes the resource identifier as listed in ArchivesSpace and
+   copies it to the <eadid> element in the EAD.xml file.
+   2. `delete_empty_notes()` - Searches for every `<p>` element in the EAD.xml file and 
    checks if there is content in the element. If not, it is deleted.
-   3. Remove `(), [], {}` from and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
-   removes brackets, braces, and parentheses from extent elements if they begin with them. An example would be: 
-   `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
-   4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates
-   that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
-   5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container
+   3. `edit_extents()` - Does 2 things. It deletes any empty `<extent>` elements and 
+   removes non-alphanumeric characters from the beginning of extent elements. An example
+   would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
+   4. `add_certainty_attr()` - Adds the attribute `certainty="approximate"` to all dates
+   that include words such as circa, ca. approximately, etc.
+   5. `add_label_attr()` - Adds the attribute `label="Mixed Materials"` to any container
    element that does not already have a label attribute.
-   6. Remove trailing . from langmaterial - Removes the ending period from the `<langmaterial>` element
-   7. Delete Empty Containers - Searches an EAD.xml file for all container elements
+   6. `strip_langmaterial()` - Removes the ending period on the <langmaterial> element.
+   7. `delete_empty_containers()` - Searches an EAD.xml file for all container elements
    and deletes any that are empty.
-   8. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
-   a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
-   9. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
-   Archivists' Toolkit unique identifier. Deletes that element.
-   10. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
-   11. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
-   12. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
-   element with an empty `<ead>` element.
+   8. `update_barcode()` - This adds a `physloc` element to an element when a container has
+   a label attribute. It takes an appended barcode to the label and makes it the value
+   of the physloc tag.
+   9. `remove_at_leftovers()` - Finds any unitid element with a type that includes an 
+   Archivists Toolkit unique identifier. Deletes that element.
+   10. `remove_archon_ids()` - Finds any unitid element with an Archon unique identifier. Deletes that element.
+   11. `count_xlinks()` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
+   attributes.
+   12. `clean_unused_ns()` - Removes any unused namespaces in the EAD.xml file.
+   13. `clean_do_dec()` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
+   `<ead>` element.
+   14. `clean_suite()` - Runs the above methods according to what the user specified in the custom_clean parameter. Will also add a doctype to the EAD.xml file and encode it in UTF-8.
 
 ### Output
    1. Open Cleaned EAD Folder - This button opens the folder where EAD records that have gone through the
@@ -95,6 +99,9 @@ You can also select different options for the upload, including:
 1. Re-index changed records upon upload (default is true)
 2. Select source folder of records
 3. Change XTF Login Credentials - button that opens the XTF popup window
+
+### Delete
+This button will open a popup (window) for users to select files listed on their XTF server to delete and execute an indexing of the files deleted. You can change the settings to not execute a re-index after deleting files, however this will not remove the appropriate lazyfile, making the file still appear on the frontend of XTF.
 
 ### Index Changed Records
 This button will take the Indexer file the user entered in the XTF Indexer Path field and run a command line to re-index any new or changed records. The commands run are **`-index -default`**
