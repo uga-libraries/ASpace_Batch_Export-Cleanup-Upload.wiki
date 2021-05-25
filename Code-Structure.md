@@ -60,7 +60,7 @@ The way the loop works is that the program "reads" the Window we made above in t
 
 Note: gc.collect() re-enables garbage collection within the while loop, which allows the program to create multiple threads without experiencing fatal errors. Documentation for this issue can be found here: [https://pysimplegui.readthedocs.io/en/latest/#multiple-threads](https://pysimplegui.readthedocs.io/en/latest/#multiple-threads)
 
-There are _33_ `if` statements in the while loop:
+There are _34_ `if` statements in the while loop:
 1. `if event_simple == 'Cancel' or event_simple is None or event_simple == "Exit":` - This exits the program 
 for the user.
 2. `if event_simple == "_EXPORT_EAD_RAD_":` This sets the screen to the EAD layout
@@ -107,10 +107,11 @@ to set XTF login credentials. Outlined in the toolbar menu (Edit)
 28. `if event_simple == "About":` - displays a popup (really another window) describing info about the program version. Users can select the Check Github button, which will open a browser tab to the Github version page for the program. Outlined in the toolbar menu (Help)
 29. `if event_simple == "User Manual":` - opens a new tab in a user's webbrowser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) Wiki page.
 30. `if event_simple == "_UPLOAD_":` - clicking the button Upload, opens the popup (window) for users to upload to XTF. Links out to xtf_upload.py to upload and execute an indexing of the most recent files to be uploaded
-31. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
-32. `if event_simple == "_XTF_OPTIONS_":` This button opens a popup letting the user modify XTF upload and indexing
+31. `if event_simple == "_DELETE_":` - clicking the button Delete, opens a popup (window) for users to select files listed on their XTF server to delete and execute an indexing of the files deleted
+32. `if event_simple == "_INDEX_":` - This button re-indexes the XTF hostname specified by using a -index default.
+33. `if event_simple == "_XTF_OPTIONS_" or event_simple == "Change XTF Options":` This button opens a popup letting the user modify XTF upload and indexing
 options
-33. `if event_simple == XTF_INDEX_THREAD or event_simple == XTF_UPLOAD_THREAD:` - This checks if the XTF upload and index threads return an event and if so, re-enable the Upload and Index
+34. `if event_simple in (XTF_INDEX_THREAD, XTF_UPLOAD_THREAD, XTF_DELETE_THREAD, XTF_GETFILES_THREAD):` - This checks if the XTF upload and index threads return an event and if so, re-enable the Upload and Index
 Changed Records buttons
 This will NOT do a clean index, but only indexing the any changed or new files added to the XTF remote path
 
@@ -463,7 +464,7 @@ Uploads files to XTF
 2. Fetch the local files locations as a list
 3. Upload files using xtf_upload.py's bulk_upload() function
 4. If the user selected a re-index to run: use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
-5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload, Delete, Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## index_xtf()
@@ -480,7 +481,24 @@ Runs a re-index of all changed or new files in XTF. It is not a clean re-index.
 ### Steps
 1. Initialize a RemoteClient class in xtf_upload.py
 2. Use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
-3. `gui_window.write_event_value('-XTFIND_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+3. `gui_window.write_event_value('-XTFIND_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload, Delete, Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+
+## get_remote_files()
+Retrieves list of files from XTF remote path as entered upon XTF login screen.
+### Parameters
+1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
+2. xtf_hostname (str): the host URL for the XTF instance
+3. xtf_username (str): user's XTF username
+4. xtf_password (str): user's XTF password
+6. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+### Returns
+1. remote_files (list): a sorted list of files retrieved from XTF remote path
+### Steps
+1. Initialize a RemoteClient class in xtf_upload.py
+2. Use xtf_upload.py's execute_commands() function to run an ls command in the XTF remote path and run the sort_list() function to generate a list in human readable form.
+3. `gui_window.write_event_value('-XTFGET_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload, Delete, and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_xtf_options()
@@ -527,6 +545,15 @@ Checks for directories in the current directory the GUI or .exe is located and t
 The function first gets the current working directory, then performs an os.walk(), iterating through the root, directories, and files looking for the following directories: clean_eads, source_eads, source_marcs, source_pdfs, source_labels. If any of the above are not found, the function create_default_folders() from setup.py is run.
 
 It also attempts to open and load the data from defaults.json. If unable to, it will create a new defaults.json file with default values as assigned by the set_defaults_file() function from setup.py.
+
+## sort_list()
+Sorts a list in human readable order. Source: https://blog.codinghorror.com/sorting-for-humans-natural-sort-order/
+### Parameters
+1. input_list (list): a list to be sorted
+### Returns
+1. A list sorted in human readable order
+
+This function is taken from this source code: https://blog.codinghorror.com/sorting-for-humans-natural-sort-order/. See the source code for more info.
 
 
 ## if __name__ == "__main__"
