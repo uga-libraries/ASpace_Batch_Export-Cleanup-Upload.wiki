@@ -738,7 +738,7 @@ Modify an EAD.xml file for web display and EAD2002 compatibility.
 3. self.eadid - (str) a string that contains the EADID for a record
 4. self.daos - (bool) a boolean that determines whether there are digital objects in a record
 
-This class hosts 12 different methods, each designed to modify an EAD.xml file according
+This class hosts 14 different methods, each designed to modify an EAD.xml file according
 to guidelines set by the Hargrett and Russell Libraries for display on their XTF finding
 aid websites, as well as other measures to match some of Harvard's EAD schematron
 checks. This produces an EAD.xml file that is EAD2002 compliant.
