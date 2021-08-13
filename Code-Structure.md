@@ -355,6 +355,8 @@ default
 3. repositories - (dict) a dictionary of repositories as listed in the ArchivesSpace instance
 4. client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
 5. values_simple - (list) a list of values as entered with the `run_gui()` function
+6. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+7. export_all (bool): whether to pass URIs of all published resources to export
 
 ### Steps
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
@@ -378,6 +380,22 @@ For the singular result that matched, it is run against the class method `export
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
 `gui_window.write_event_value('-MARCXML_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+If the user is exporting all resources, the function will not update the progress bar or return any of the threads. That is handled in `get_all_marcxml()`
+
+
+## get_all_marcxml()
+Iterates through resources set to Publish = True and sends them to get_marcxml() to fetch and export files.
+### Parameters
+1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
+2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
+3. repositories (dict): repositories as listed in the ArchivesSpace instance
+4. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+5. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+### Steps
+The function iterates through input_ids values, which is a list of dictionaries containing the repository # as their key and a list of strings with the resource ids. It then checks if the resource's publish status is set to True and if so, passes the info into `get_marcxml()`. If it's not set to publish, the resource is skipped and the counters for the progress meter are subtracted. It then prints the number of exports in the console window.
+
+`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_marc_options()
