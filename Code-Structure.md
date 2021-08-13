@@ -132,7 +132,8 @@ Gets a user's ArchiveSpace credentials.
 5. as_ap (str, optional): None  # the ArchivesSpace API URL
 6. as_client (ASnake.client object, optional): None  # the ArchivesSpace ASnake client for accessing and connecting to the API
 7. as_repos (dict, optional): None  # contains info on all the repositories for an ArchivesSpace instance, including name as the key and id # as it's value
-8. xtf_ver (bool, optional): None  # user indicated value whether they want to display xtf features in the GUI
+8. as_res (dict, optional): contains info on all the resources for an ArchivesSpace instance, including repository name as key and list of resource ids as value
+9. xtf_ver (bool, optional): None  # user indicated value whether they want to display xtf features in the GUI
 
 ### Returns
 1. as_username (str): user's ArchivesSpace username
@@ -142,7 +143,8 @@ Gets a user's ArchiveSpace credentials.
 5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
 6. asp_version (str): the current version of ArchivesSpace
 7. repositories (dict): contains info on all the repositories for an ArchivesSpace instance, including name as the key and id # as it's value
-8. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
+8. resource_ids (dict): contains info on all the resources for each repository for an ArchivesSpace instance, including repository # as the key and a list of resource #s as strings as it's value
+9. xtf_version (bool): user indicated value whether they want to display xtf features in the GUI
 
 ### Steps
 This function gets a user's ArchiveSpace credentials. There are 3 components
@@ -173,7 +175,7 @@ It sets the columns for the layout, the layout, and the window.
 #### while window_asplog_active is True
 The way the loop works is that the program "reads" the Window we made above in the setup code and returns events and values (event_log and values_log). The window takes the inputs provided by the user using `as_username = values_log["_ASPACE_UNAME_"]` for instance.
 
-The try, except statement tries to authorize the user using the ArchivesSpace ASnake client, which is a package for handling API requests to ArchivesSpace. If it fails to authenticate, a popup is generated saying the credentials are incorrect. The cycle continues until the credentials are correct, or the user exits out of the login window.
+The try, except statement tries to authorize the user using the ArchivesSpace ASnake client, which is a package for handling API requests to ArchivesSpace. If it fails to authenticate, a popup is generated saying the credentials are incorrect. The cycle continues until the credentials are correct, or the user exits out of the login window. Also, if the credentials are correct, it will grab repository and resources info from ASpace to return for exporting.
 
 
 ## get_xtf_log()
@@ -238,6 +240,7 @@ default
 4. repositories - (dict) a dictionary of repositories as listed in the ArchivesSpace instance
 5. client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
 6. values_simple - (list) a list of values as entered with the `run_gui()` function
+7. export_all (bool): whether to pass URIs of all published resources to export
 
 ### Steps
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
@@ -261,6 +264,28 @@ For the singular result that matched, it is run against the class method `export
 if-else statement will determine if `self.error` is not none and print the error to the Output terminal. If no error
 is detected, it will ask whether or not the user selected to run cleanup.py on the exported records and if the user
 wants to keep the raw ASpace EAD exports.
+
+`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+If the user is exporting all resources, the function will not update the progress bar or return any of the threads. That is handled in `get_all_eads()`
+
+
+## get_all_eads()
+Iterates through resources set to Publish = True and sends them to get_eads() to fetch and export files.
+### Parameters
+1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
+2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
+3. cleanup_options (list): options a user wants to run against an EAD.xml file after export to clean the file.
+        These include the following:
+            "_ADD_EADID_", "_DEL_NOTES_", "_CLN_EXTENTS_", "_ADD_CERTAIN_", "_ADD_LABEL_", "_DEL_LANGTRAIL_",
+            "_DEL_CONTAIN_", "_ADD_PHYSLOC_", "_DEL_ATIDS_", "_DEL_ARCHIDS_", "_CNT_XLINKS_", "_DEL_NMSPCS_",
+            "_DEL_ALLNS_"
+4. repositories (dict): repositories as listed in the ArchivesSpace instance
+5. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+6. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+
+### Steps
+The function iterates through input_ids values, which is a list of dictionaries containing the repository # as their key and a list of strings with the resource ids. It then checks if the resource's publish status is set to True and if so, passes the info into `get_eads()`. If it's not set to publish, the resource is skipped and the counters for the progress meter are subtracted. It then prints the number of exports in the console window.
 
 `gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
