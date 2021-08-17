@@ -157,7 +157,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
  
 
 ## PDF Screen
-!WARNING! - This feature is only compatible with ArchivesSpace version 2.8.0 or 2.5.1 and below. Versions 2.6 - 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
+!WARNING! - ArchivesSpace versions 2.6.0, 2.7.0, and 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
 ![pdf_screen-v11](https://user-images.githubusercontent.com/62658840/100744318-a2483f00-33ab-11eb-8cdb-52ba66a4a256.gif)
 
 On the top right contains 4 radio buttons where users can select
