@@ -11,7 +11,7 @@ This application derived from the ArchivesSpace project to migrate the Hargrett 
 
 ### XTF
 
-XTF or eXtensible Text Framework is a project led by the California Digital Library to transform EAD.xml files into readable and usable html. The Hargrett and Russell Libraries use a modified version of XTF to host their own respective websites for public displays of their finding aids. This program integrates with existing workflows by allowing users to upload and index new/changed EAD.xml files to their websites.  This simplifies the previous workflow of exporting from Archivists' Toolkit, running XML processes on the exported files, and manually uploading to the website.
+XTF or eXtensible Text Framework is a project led by the California Digital Library to transform EAD.xml files into readable and usable html. The Hargrett and Russell Libraries use a modified version of XTF to host their own website for public display of their finding aids. This program integrates with existing workflows by allowing users to upload and index new/changed EAD.xml files to their website.  This simplifies the previous workflow of exporting from Archivists' Toolkit, running XML processes on the exported files, and manually uploading to the website.
 
 ## Contributors and Special Thanks to:
 
