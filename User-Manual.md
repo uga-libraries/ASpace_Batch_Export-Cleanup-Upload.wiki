@@ -11,19 +11,21 @@ uploaded/changed.
 ## Login Windows
 Upon running the program, the user is met with 2 windows:
 ### ArchivesSpace login credentials
-<img width="800" alt="ASpace_Login_Popup-002" src="https://user-images.githubusercontent.com/62658840/84824877-95e34c00-afee-11ea-8a79-6071770565ce.jpg">
+![ASpace_Login_Popup_opening](https://user-images.githubusercontent.com/62658840/129759254-6d26027a-18e2-483a-8e20-4b6a436d9b50.jpg)
 
 Input your username, password, and the ArchivesSpace API URL. Use XTF Version - check this box if you want to use XTF features (default is checked)
 
 ### XTF login credentials
-<img width="800" alt="XTF_Login_Popup-002" src="https://user-images.githubusercontent.com/62658840/84824992-c1663680-afee-11ea-95f4-55cb3b93058c.jpg">
+![XTF_Login_Popup_opening-UGA_Version](https://user-images.githubusercontent.com/62658840/129759401-710f180c-3bb0-4c4e-b375-b8c6230fc07d.jpg)
 
-Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file).
+Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file). 
+
+**NOTE**: XTF Lazy Index Path is only for **UGA-Version ONLY**!
 * A note about establishing XTF credentials. In our testing, we were having trouble connecting users with the remote XTF space. We solved this by adding individual user's IP addresses to secure protocols. 
 
 
 ## EAD Screen
-![ead_screen-v11](https://user-images.githubusercontent.com/62658840/100744058-35cd4000-33ab-11eb-8ed3-677826d5ec84.gif)
+![EAD_Export_Demo](https://user-images.githubusercontent.com/62658840/129760524-5895c29c-1b82-4572-9b68-6952a6710b0e.gif)
 On the top right contains 4 radio buttons where users can select what export option they would like to use. The default is set to EAD. Additionally, a user must select which  repository they would like to export from. The default is Search Across Repositories, but you can save a different repository clicking on the "SAVE" button. 
 
 
@@ -33,7 +35,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### EAD Export Options
-![EAD_export_options-001](https://user-images.githubusercontent.com/62658840/88101908-b9109680-cb6c-11ea-9f2e-8b8740b26a65.png)
+![EAD_Export_Options](https://user-images.githubusercontent.com/62658840/129760578-ff87d721-923d-4e4a-84dd-4d6564826b5b.jpg)
 
 This button allows the user to customize how they would like the EAD records to  be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup process on the exported EAD.xml records.
 
@@ -47,7 +49,7 @@ This button allows the user to customize how they would like the EAD records to 
    8. Set clean ASpace output folder
 
 #### Cleanup Options
-![EAD_cleanup_options-003](https://user-images.githubusercontent.com/62658840/119537819-71dcce80-bd58-11eb-932b-6ec6daffc401.png)
+![EAD_Cleanup_Options](https://user-images.githubusercontent.com/62658840/129760628-a23d3647-6ac1-45b3-950f-7aa462ffd96a.jpg)
 
 This button allows the user to select what sorts of cleanup they would like the 
 EAD record to run through. The default is set to all.
@@ -87,11 +89,10 @@ EAD record to run through. The default is set to all.
    folder in the EAD Export Options
 
 ## XTF Frame
-![xtf_screen-v11](https://user-images.githubusercontent.com/62658840/100744217-77f68180-33ab-11eb-9806-206115e584ac.gif)
-
 Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
 
 ### Upload
+![XTF_Upload_Demo](https://user-images.githubusercontent.com/62658840/129760716-f3eae604-ec61-4da8-90b8-a9525175bed6.gif)
 This button will open another window in the GUI. It will display a list of files you can select by clicking on the ones you want to upload - or press CTRL A to select all of them. After selecting, you can "Upload to XTF" by clicking the button.
 
 You can also select different options for the upload, including: 
@@ -107,7 +108,7 @@ This button will open a popup (window) for users to select files listed on their
 This button will take the Indexer file the user entered in the XTF Indexer Path field and run a command line to re-index any new or changed records. The commands run are **`-index -default`**
 
 ### XTF Options
-![XTF_options-001](https://user-images.githubusercontent.com/62658840/88101973-d5acce80-cb6c-11ea-8d98-3eef6d01d8dc.png)
+![XTF_Options](https://user-images.githubusercontent.com/62658840/129760787-c4f8db7e-8f97-4200-80d8-9e73d9d2b896.jpg)
 
 1. Re-index changed records upon upload (default is true)
 2. Select source folder of records
@@ -125,7 +126,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### MARCXML Export Options
-![marcxml_export_options-001](https://user-images.githubusercontent.com/62658840/88102016-e4938100-cb6c-11ea-80ee-03172ca548fd.JPG)
+![MARCXML_Options](https://user-images.githubusercontent.com/62658840/129760827-894c31c2-054f-457b-bd6e-4fa6cc053275.jpg)
 
 Allows user to specify options on how to export their MARCXML and what folder they want the records saved in.
 
@@ -171,7 +172,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### PDF Export Options
-![pdf_export_options-001](https://user-images.githubusercontent.com/62658840/88102063-f412ca00-cb6c-11ea-9b3a-9745db2b1b43.PNG)
+![PDF_Options](https://user-images.githubusercontent.com/62658840/129760876-ee0dd50f-d2cc-4ea5-8614-cadd0ff303e4.jpg)
 
 This button allows the user to customize how they would like the PDF records to 
 be exported. This includes setting the output folder for exports.
@@ -188,7 +189,7 @@ Open the folder where PDF files are being exported to.
 
 ## Menu Options
 ### File
-<img width="400" alt="Menu_Options-File-002" src="https://user-images.githubusercontent.com/62658840/84822685-1902a300-afeb-11ea-9d04-8073515dfc00.png">
+![File_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129760940-53c5ec96-d873-4f41-bbac-0585bf64bf42.jpg)
 
    1. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are - not cleaned records
    2. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
@@ -196,7 +197,7 @@ Open the folder where PDF files are being exported to.
    5. Exit - exits the program
 
 ### Edit
-<img width="400" alt="Menu_Options-Edit-001" src="https://user-images.githubusercontent.com/62658840/83673923-d0d49100-a5a5-11ea-8cd7-62eff1f3eb69.png">
+![Edit_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129760970-362bacd7-2d0d-4282-8538-2e9ffb2438b7.jpg)
 
    1. Change ASpace Login Credentials - a window to reset your ArchivesSpace credentials
    2. Change XTF Login Credentials (XTF VERSION ONLY) - a window to reset your XTF credentials
@@ -207,7 +208,7 @@ Open the folder where PDF files are being exported to.
    7. Change PDF Export Options - same as [PDF Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#pdf-export-options) button above
 
 ### Help
-<img width="400" alt="Menu_Options-Help-001" src="https://user-images.githubusercontent.com/62658840/88102121-0bea4e00-cb6d-11ea-9112-e41620d721ea.png">
+![Help_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129761007-ec3f59e8-3bc2-483d-9342-6f092ac5a46c.jpg)
 
    1. User Manual - opens a new tab in your browser to the [User Manual](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual) page
    2. About - shows what version of the program you are running and the "Check Github" button sends them to the [Github repo](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload) page
