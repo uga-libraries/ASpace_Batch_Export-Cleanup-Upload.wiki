@@ -713,35 +713,29 @@ EAD.xml, MARCXML, Container Labels (.tsv), and PDF files of the resource if foun
 ## Class ASExport
 Interacts with the ASpace API to search for and retrieve records.
 ### Parameters
-1. input_id - (str) a string value the user generated from the Resource Identifier box in the GUI
-2. repo_id - (int) an integer that contains the number for which a repository is assigned via the ArchivesSpace instance
-3. client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
-4. output_dir - (str) a string of a filepath containing the folder a user wants files to be exported to
+1. input_id (str): a string value the user generated from the Resource Identifier box in the GUI
+2. repo_id (int): an integer that contains the number for which a repository is assigned via the ArchivesSpace instance
+3. client (ASnake.client object): a client object from ASnake.client to allow to connect to the ASpace API
+4. output_dir (str): a string of a filepath containing the folder a user wants files to be exported to
 
 ### Instance Variables
-1. self.input_id - (str) a string value the user generated
-2. self.filename - (str) the name assigned to the exported file, takes input_id and removes any "/"s
-3. self.repo_id - (int) an integer that contains the number for which a repository is assigned via the ArchivesSpace 
-instance
-4. self.resource_id - (int) an integer that is the ArchivesSpace's assigned resource identifier found in the resource
-URI
-5. self.resource_repo - (int) an integer that is the ArchivesSpace's assigned respository identifier also found in a 
-resource's URI
-6. self.client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
-7. self.error - (str) a string who's value is None unless an error occurs and is then populated with a string detailing
-the error
-8. self.result - (str) a string who's value is none unless an operation completes or multiple results are returned and
-is then populated with a string detailing the result(s)
-9. self.filepath - (str) a string that is the filepath where records will be exported to
+1. self.input_id (str): a string value the user generated
+2. self.filename (str): the name assigned to the exported file, takes input_id and removes any "/"s
+3. self.repo_id (int): an integer that contains the number for which a repository is assigned via the ArchivesSpace instance
+4. self.resource_id (int): an integer that is the ArchivesSpace's assigned resource identifier found in the resource URI
+5. self.resource_repo (int): an integer that is the ArchivesSpace's assigned respository identifier also found in a resource's URI
+6. self.client (ASnake.client object): a client object from ASnake.client to allow to connect to the ASpace API
+7. self.error (str): a string who's value is None unless an error occurs and is then populated with a string detailing the error
+8. self.result (str): a string who's value is none unless an operation completes or multiple results are returned and is then populated with a string detailing the result(s)
+9. self.filepath (str): a string that is the filepath where records will be exported to
+10. self.output_directory (str): location of the output directory for the file"""
+11. self.export_all (bool): whether exporting all records for a repository"""
 
 ## fetch_results()
-This method searches ArchivesSpace for a resource that matches the self.input_id. If it matches with a resource,
-it then extracts the resource identifier and the resource repository number from the URI and assigns them to 
-self.resource_id and self.resource_repo. If an error occurs, self.error will be populated with a string containing
-information about the error.
+This method searches ArchivesSpace for a resource that matches the self.input_id. If it matches with a resource, it then extracts the resource identifier and the resource repository number from the URI and assigns them to self.resource_id and self.resource_repo. If an error occurs, self.error will be populated with a string containing information about the error.
 
 ### Steps
-1. Remove all non-alphanumeric characters using `id_combined_regex.sub()`
+1. If self.export_all is False, remove all non-alphanumeric characters using `id_combined_regex.sub()`
 2. Check if self.repo_id is None, if not, search using that specific repository with this API endpoint:
 '/repositories/{}/search'. If None, search across repositories with this API endpoint: '/search'. This was made because 
 only system administrators can search across repositories. All other users have to have the right permissions set
@@ -755,20 +749,14 @@ within their repository to use the program.
        2. `"type": ['resource']` - this specifies that we are looking for resources only
 3. Go through all that is returned and append it to the list `search_results`. This happens because of ASnake's
 get_paged() function, which returns a list of JSON results.
-4. If there are no results in `search_results`, generate an error in self.error. Else:
+4. If self.export all is True, then generate a list of an single dictionary (do this to match expected format) that matches the input_id passed
+5. If there are no results in `search_results`, generate an error in self.error. Else:
 ### for result in search_results
-1. Begin counting the results and set `match_results` and `non-match_results`
-as dictionaries with URI's as keys and the resource title as their values.
-8. `for key, value in json_info.items()` - the following is a little confusing, but the basic
-summary is we want to match the resource identifier as listed in ArchivesSpace with the user input (self.input_id). If 
-the identifier is more than 1 part, we use regex to check all of the fields in the json record for id_0, id_1, etc. and 
-grab the values found in those fields and combine them into a string called `combined_aspace_id`. Then we again remove
-all non-alphanumeric characters. If the user input and combined ArchivesSpace identifier match, get the URI for the 
-resource, split it on "/"'s and take the last number as the value of `resource_uri` and the 3rd part [2] index as the 
-`resource_repo`
-9. Any results that fail this are put in the `non_match_results` dictionary.
-10. Check if there are any results in `non_match_results` and not in `match_results` and return a value in self.error.
-11. Check if there are any results in `non_match_results` and `match_results` and return the non_matched results in 
+1. Begin counting the results and set `match_results` and `non-match_results` as dictionaries with URI's as keys and the resource title as their values.
+2. `for key, value in json_info.items()` - the following is a little confusing, but the basic summary is we want to match the resource identifier as listed in ArchivesSpace with the user input (self.input_id). If the identifier is more than 1 part, we use regex to check all of the fields in the json record for id_0, id_1, etc. and grab the values found in those fields and combine them into a string called `combined_aspace_id`. Then we again remove all non-alphanumeric characters. If the user input and combined ArchivesSpace identifier match, get the URI for the resource, split it on "/"'s and take the last number as the value of `resource_uri` and the 3rd part [2] index as the `resource_repo`
+3. Any results that fail this are put in the `non_match_results` dictionary.
+4. Check if there are any results in `non_match_results` and not in `match_results` and return a value in self.error.
+5. Check if there are any results in `non_match_results` and `match_results` and return the non_matched results in 
 self.results
 
 
