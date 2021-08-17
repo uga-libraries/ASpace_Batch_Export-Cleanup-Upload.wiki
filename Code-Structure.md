@@ -124,6 +124,7 @@ This will NOT do a clean index, but only indexing the any changed or new files a
 
 ## get_aspace_log()
 Gets a user's ArchiveSpace credentials.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. xtf_checkbox (bool, optional): user input that is used to display XTF-related features in the GUI
@@ -180,6 +181,7 @@ The try, except statement tries to authorize the user using the ArchivesSpace AS
 
 ## get_xtf_log()
 Gets a user's XTF credentials.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. login (bool): determines whether window is on initial popup or within program. It changes the language of the save button
@@ -232,6 +234,7 @@ until the credentials are correct, or the user exits out of the login window.
 
 ## get_eads()
 Iterates through the user input and sends them to as_export.py to fetch_results() and export_ead().
+
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -272,6 +275,7 @@ If the user is exporting all resources, the function will not update the progres
 
 ## get_all_eads()
 Iterates through resources set to Publish = True and sends them to get_eads() to fetch and export files.
+
 ### Parameters
 1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
 2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
@@ -292,6 +296,7 @@ The function iterates through input_ids values, which is a list of dictionaries 
 
 ## get_ead_options()
 Write the options selected to the defaults.json file.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
@@ -313,41 +318,34 @@ file will be kept on export.
 
 ## get_cleanup_defaults()
 Write the options selected to the defaults.json file.
+
 ### Parameters
 1. cleanup_defaults - (list) a list of all the default values a user can select for cleaning an EAD.xml file
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
 
+### Steps
 This function opens a window in the GUI that allows a user to choose what operations they want to run in order to
 clean any exported EAD.xml files. These options include:
-   1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and
-   copies it to the `<eadid>` element.
-   2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and 
-   checks if there is content in the element. If not, it is deleted.
-   3. Remove `(), [], {}` from and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and 
-   removes brackets, braces, and parentheses from extent elements if they begin with them. An example would be: 
-   `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
-   4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates
-   that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
-   5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container
-   element that does not already have a label attribute.
+   1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and copies it to the `<eadid>` element.
+   2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and checks if there is content in the element. If not, it is deleted.
+   3. Remove `(), [], {}` from and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and removes brackets, braces, and parentheses from extent elements if they begin with them. An example would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
+   4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
+   5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container element that does not already have a label attribute.
    6. Remove trailing . from langmaterial - Removes the ending period from the `<langmaterial>` element
-   7. Delete Empty Containers - Searches an EAD.xml file for all container elements
-   and deletes any that are empty.
-   8. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has 
-   a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
-   9. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an 
-   Archivists' Toolkit unique identifier. Deletes that element.
+   7. Delete Empty Containers - Searches an EAD.xml file for all container elements and deletes any that are empty.
+   8. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
+   9. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an Archivists' Toolkit unique identifier. Deletes that element.
    10. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
    11. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
-   12. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` 
-   element with an empty `<ead>` element.
+   12. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty `<ead>` element.
 
 The function will write the options selected to the defaults.json file.
 
 
 ## get_marcxml()
 Iterates through user input and sends them to as_export.py to fetch_results() and export_marcxml().
+
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -386,24 +384,28 @@ If the user is exporting all resources, the function will not update the progres
 
 ## get_all_marcxml()
 Iterates through resources set to Publish = True and sends them to get_marcxml() to fetch and export files.
+
 ### Parameters
 1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
 2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
 3. repositories (dict): repositories as listed in the ArchivesSpace instance
 4. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
 5. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+
 ### Steps
 The function iterates through input_ids values, which is a list of dictionaries containing the repository # as their key and a list of strings with the resource ids. It then checks if the resource's publish status is set to True and if so, passes the info into `get_marcxml()`. If it's not set to publish, the resource is skipped and the counters for the progress meter are subtracted. It then prints the number of exports in the console window.
 
-`gui_window.write_event_value('-EAD_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+`gui_window.write_event_value('-MARCXML_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## get_marc_options()
 Write the options selected to the defaults.json file.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
 
+### Steps
 This function opens a window in the GUI that allows a user to choose specific export options. These options include:
    1. Include unpublished components (default is false)
    2. Open output folder on export (default is false)
@@ -414,6 +416,7 @@ The function will write the options selected to the defaults.json file.
 
 ## get_pdfs()
 Iterates through the user input and sends them to as_export.py to fetch_results() and export_pdf().
+
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -421,6 +424,8 @@ default
 3. repositories - (dict) a dictionary of repositories as listed in the ArchivesSpace instance
 4. client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
 5. values_simple - (list) a list of values as entered with the `run_gui()` function
+6. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+7. export_all (bool): whether to pass URIs of all published resources to export
 
 ### Steps
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
@@ -445,13 +450,32 @@ the if-else statement will determine if `self.error` is not none and print the e
 
 `gui_window.write_event_value('-PDF_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
+If the user is exporting all resources, the function will not update the progress bar or return any of the threads. That is handled in `get_all_pdfs()`
+
+
+## get_all_pdfs()
+Iterates through resources set to Publish = True and sends them to get_pdfs() to fetch and export files.
+
+### Parameters
+1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
+2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
+3. repositories (dict): repositories as listed in the ArchivesSpace instance
+4. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+5. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+
+### Steps
+The function iterates through input_ids values, which is a list of dictionaries containing the repository # as their key and a list of strings with the resource ids. It then checks if the resource's publish status is set to True and if so, passes the info into `get_pdfs()`. If it's not set to publish, the resource is skipped and the counters for the progress meter are subtracted. It then prints the number of exports in the console window.
+
+`gui_window.write_event_value('-PDF_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
 
 ## get_pdf_options()
 Write the options selected to the defaults.json file.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
 default
-
+### Steps
 This function opens a window in the GUI that allows a user to choose specific export options. These options include:
    1. Include unpublished components (default is false)
    2. Include digital objects (default is true)
@@ -465,6 +489,7 @@ The function will write the options selected to the defaults.json file.
 
 ## get_contlabels()
 Iterates through the user input and sends them to as_export.py to fetch_results() and export_labels().
+
 ### Parameters
 1. input_ids - (list) a list of user inputs as gathered from the Resource Identifiers input box
 2. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as 
@@ -472,6 +497,8 @@ default
 3. repositories - (dict) a dictionary of repositories as listed in the ArchivesSpace instance
 4. client - (ASnake.client object) a client object from ASnake.client to allow to connect to the ASpace API
 5. values_simple - (list) a list of values as entered with the `run_gui()` function
+6. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+7. export_all (bool): whether to pass URIs of all published resources to export
 
 ### Steps
 This function iterates through the user input in the Resource Identifier text box on the left side of the screen and
@@ -496,9 +523,28 @@ are added to `self.result` and printed.
 For the singular result that matched, it is run against the class method `export_labels()`. If any errors are caught,
 the if-else statement will determine if `self.error` is not none and print the error to the Output terminal.
 
+If the user is exporting all resources, the function will not update the progress bar or return any of the threads. That is handled in `get_all_contlabels()`
+
+
+## get_all_contlabels()
+Iterates through resources set to Publish = True and sends them to get_contlabels() to fetch and export files.
+
+### Parameters
+1. input_ids (dict): contains repository ASpace ID as key and all published resource IDs in a list as value.
+2. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
+3. repositories (dict): repositories as listed in the ArchivesSpace instance
+4. client (ASnake.client object): the ArchivesSpace ASnake client for accessing and connecting to the API
+5. gui_window (PySimpleGUI Object): is the GUI window for the app. See PySimpleGUI.org for more info
+
+### Steps
+The function iterates through input_ids values, which is a list of dictionaries containing the repository # as their key and a list of strings with the resource ids. It then checks if the resource's publish status is set to True and if so, passes the info into `get_contlabels()`. If it's not set to publish, the resource is skipped and the counters for the progress meter are subtracted. It then prints the number of exports in the console window.
+
+`gui_window.write_event_value('-CONTLABEL_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload and Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
 
 ## upload_files_xtf()
-Uploads files to XTF
+Uploads files to XTF.
+
 ### Parameters
 1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. xtf_hostname (str): the host URL for the XTF instance
@@ -512,20 +558,42 @@ Uploads files to XTF
 1. Initialize a RemoteClient class in xtf_upload.py
 2. Fetch the local files locations as a list
 3. Upload files using xtf_upload.py's bulk_upload() function
-4. If the user selected a re-index to run: use xtf_upload.py's execute_commands() function to run a re-indexing on updated files only, not a clean re-index.
+4. If the user selected a re-index to run: use xtf_upload.py's `execute_commands()` function to run a re-indexing on updated files only, not a clean re-index.
 5. `gui_window.write_event_value('-XTFUP_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload, Delete, Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
+
+
+## delete_files_xtf()
+Deletes files from XTF.
+
+### Parameters
+1. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
+2. xtf_hostname (str): the host URL for the XTF instance
+3. xtf_username (str): user's XTF username
+4. xtf_password (str): user's XTF password
+5. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+6. xtf_index_path (str): the path (file) where the textIndexer for XTF is - used to run the index
+7. values_del (dict): the GUI values a user chose when selecting files to upload to XTF
+8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+
+### Steps
+1. Initialize a RemoteClient class in xtf_upload.py
+2. Fetch the local files locations as a list
+3. Perform a `-rm` (remove) command using xtf_upload.py's `execute_commands()` function for each individual file in the list
+4. If the user selected a re-index to run: use xtf_upload.py's `execute_commands()` function to run a re-indexing on updated files only, not a clean re-index.
+5. `gui_window.write_event_value('-XTFDEL_THREAD-', (threading.current_thread().name,))` - Returns an event and value to the main GUI thread, re-enabling the Upload, Delete, Index Changed Records buttons. This comes from PySimpleGUI's write_event_value update from July 2020. An issue can be found here: https://github.com/PySimpleGUI/PySimpleGUI/issues/3641 and demo found here: https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py
 
 
 ## index_xtf()
 Runs a re-index of all changed or new files in XTF. It is not a clean re-index.
 
 ### Parameters
-1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
+1. defaults (dict): contains the data from defaults.json file, all data the user has specified as default
 2. xtf_hostname (str): the host URL for the XTF instance
 3. xtf_username (str): user's XTF username
 4. xtf_password (str): user's XTF password
-6. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
-8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+5. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+6. xtf_index_path (str): the path (file) where the textIndexer for XTF is - used to run the index
+7. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
 
 ### Steps
 1. Initialize a RemoteClient class in xtf_upload.py
@@ -535,15 +603,19 @@ Runs a re-index of all changed or new files in XTF. It is not a clean re-index.
 
 ## get_remote_files()
 Retrieves list of files from XTF remote path as entered upon XTF login screen.
+
 ### Parameters
 1. defaults (dict): a dictionary containing the data from defaults.json file, all data the user has specified as default
 2. xtf_hostname (str): the host URL for the XTF instance
 3. xtf_username (str): user's XTF username
 4. xtf_password (str): user's XTF password
-6. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
-8. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+5. xtf_remote_path (str): the path (folder) where a user wants their data to be stored on the XTF host
+6. xtf_index_path (str): the path (file) where the textIndexer for XTF is - used to run the index
+7. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+
 ### Returns
 1. remote_files (list): a sorted list of files retrieved from XTF remote path
+
 ### Steps
 1. Initialize a RemoteClient class in xtf_upload.py
 2. Use xtf_upload.py's execute_commands() function to run an ls command in the XTF remote path and run the sort_list() function to generate a list in human readable form.
@@ -552,9 +624,11 @@ Retrieves list of files from XTF remote path as entered upon XTF login screen.
 
 ## get_xtf_options()
 Set options for uploading and re-indexing records to XTF.
+
 ### Parameters
 1. defaults - (dict) a dictionary containing the data from defaults.json file, all data the user has specified as default
 
+### Steps
 This function allows a user to select what options they want when uploading and re-indexing records in XTF. These
 options include:
    1. Re-index changed records upon upload (default is true)
@@ -566,27 +640,33 @@ The function will write the options selected to the defaults.json file.
 
 ## open_file()
 Takes a filepath and opens the folder according to Windows, Mac, or Linux.
+
 ### Parameters
 1. filepath - (str) a filepath as input
 
+### Steps
 This function takes a filepath and opens the folder according to whichever Operating system the user is using including
 Windows, Mac, and Linux.
 
 
 ## fetch_local_files()
 Upload local files to remote host.
+
 ### Parameters
 1. local_file_dir - (str) the local file directory path used to determine what file to use for uploading to XTF
 2. select_files - a list of files to be uploaded to XTF
+
 ### Returns
 1. (list): contains filepaths for files to be uploaded to XTF
 
+### Steps
 This function creates a list of the files to be uploaded to XTF, as written by Todd Birchard in his article
 'SSH & SCP in Python with Paramiko', https://hackersandslackers.com/automate-ssh-scp-python-paramiko/
 
 
 ## setup_files()
 Checks for directories in the current directory the GUI or .exe is located and tries to open defaults.json
+
 ### Returns
 1. json_data (dict): contains data from defaults.json for user's default settings
 
@@ -595,18 +675,35 @@ The function first gets the current working directory, then performs an os.walk(
 
 It also attempts to open and load the data from defaults.json. If unable to, it will create a new defaults.json file with default values as assigned by the set_defaults_file() function from setup.py.
 
+
 ## sort_list()
 Sorts a list in human readable order. Source: https://blog.codinghorror.com/sorting-for-humans-natural-sort-order/
+
 ### Parameters
 1. input_list (list): a list to be sorted
+
 ### Returns
 1. A list sorted in human readable order
 
+### Steps
 This function is taken from this source code: https://blog.codinghorror.com/sorting-for-humans-natural-sort-order/. See the source code for more info.
+
+
+## start_thread()
+Starts a thread and disables buttons to prevent multiple requests/threads.
+
+### Parameters
+1. function (function): the function to pass to the thread
+2. args (tuple): the arguments to pass to the function with ending ,. Ex. (arg, arg, arg,)
+3. gui_window (PySimpleGUI object): the GUI window used by PySimpleGUI. Used to return an event
+
+### Steps
+This function initiates a thread that is separate from the GUI thread by using the `threading` python library and the `.Thread` class. It then starts the thread and updates all the Export buttons in the GUI window across export options. It does not disable XTF options
 
 
 ## if __name__ == "__main__"
 Will run the `run_gui()` function with the json_data returned from setup_files().
+
 
 
 # as_export.py
