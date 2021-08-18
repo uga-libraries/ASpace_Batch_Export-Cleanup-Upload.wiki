@@ -30,8 +30,10 @@ On the top right contains 4 radio buttons where users can select what export opt
 
 
 There are 3 sections of options:
-### Export 
+### EXPORT
 When a user inputs a resource identifier in the multiline text import (Large Box #1) listing them in either newlines or separated by commas, this button will search the ArchivesSpace database for resource identifiers that match the inputs. It will then take those it found and run them through a cleanup script, if set by EAD Export Options, and save them to a local folder called clean_eads by default.
+
+EXPORT ALL will export all resources for the selected repository (or if you have "Search Across Repositories (Admin Only)" selected, it will do every repository for your ArchivesSpace Instance) that are **published** in ArchivesSpace.
 
 ### Options
 #### EAD Export Options
