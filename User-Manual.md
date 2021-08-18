@@ -117,7 +117,7 @@ This button will take the Indexer file the user entered in the XTF Indexer Path 
 3. Change XTF Login Credentials - button that opens the XTF popup window
 
 ## MARCXML Screen
-![marcxml_screen-v11](https://user-images.githubusercontent.com/62658840/100744249-86449d80-33ab-11eb-9d7a-27e781314e95.gif)
+![MARCXML_Export_Demo](https://user-images.githubusercontent.com/62658840/129964350-31ef1bf6-c3a2-4bcf-ba67-2aa749681f71.gif)
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
 repository they would like to export from. The default is Search Across Repositories, but you can save a different
@@ -141,7 +141,7 @@ Open the folder where MARCXML files are being exported to.
 
 
 ## Container Labels Screen
-![contlabel_screen-v11](https://user-images.githubusercontent.com/62658840/100744279-92c8f600-33ab-11eb-941a-4ea13d64dfcd.gif)
+![CONTLABELS_Export_Demo](https://user-images.githubusercontent.com/62658840/129964436-16b341d5-eabe-4639-8e2e-868fdbbcf6ba.gif)
 
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
@@ -161,7 +161,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ## PDF Screen
 !WARNING! - ArchivesSpace versions 2.6.0, 2.7.0, and 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
-![pdf_screen-v11](https://user-images.githubusercontent.com/62658840/100744318-a2483f00-33ab-11eb-8cdb-52ba66a4a256.gif)
+![PDF_Export_Demo](https://user-images.githubusercontent.com/62658840/129964670-022fd2ea-bf47-4f00-8e43-c9c04a3e32b0.gif)
 
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
