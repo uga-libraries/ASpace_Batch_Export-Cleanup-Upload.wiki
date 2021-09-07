@@ -90,11 +90,12 @@ EAD record to run through. The default is set to all.
    this button will open the folder where the raw ASpace EAD records are saved. You can customize this
    folder in the EAD Export Options
 
-## XTF Frame
+## XTF
 Within this frame, you can upload files to your XTF website, re-index any new or changed records, and select options for handling the upload and re-indexing.
 
 ### Upload
 ![XTF_Upload_Demo](https://user-images.githubusercontent.com/62658840/129760716-f3eae604-ec61-4da8-90b8-a9525175bed6.gif)
+
 This button will open another window in the GUI. It will display a list of files you can select by clicking on the ones you want to upload - or press CTRL A to select all of them. After selecting, you can "Upload to XTF" by clicking the button.
 
 You can also select different options for the upload, including: 
@@ -104,6 +105,8 @@ You can also select different options for the upload, including:
 3. Change XTF Login Credentials - button that opens the XTF popup window
 
 ### Delete
+![Delete_from_XTF-001](https://user-images.githubusercontent.com/62658840/132349703-cda9a9bb-9589-46b4-9924-37f567b95107.gif)
+
 This button will open a popup (window) for users to select files listed on their XTF server to delete and execute an indexing of the files deleted. You can change the settings to not execute a re-index after deleting files, however this will not remove the appropriate lazyfile, making the file still appear on the frontend of XTF.
 
 ### Index Changed Records
