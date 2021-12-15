@@ -701,6 +701,16 @@ Starts a thread and disables buttons to prevent multiple requests/threads.
 This function initiates a thread that is separate from the GUI thread by using the `threading` python library and the `.Thread` class. It then starts the thread and updates all the Export buttons in the GUI window across export options. It does not disable XTF options
 
 
+## delete_log_files()
+Checks the create time of logs and deletes those after 1 month
+
+### Parameters
+None
+
+### Steps
+The function checks if there is a "logs" directory in the current directory, then checks each file within the logs directory and if any files are 1 month old or older, they are deleted.
+
+
 ## if __name__ == "__main__"
 Will run the `run_gui()` function with the json_data returned from setup_files().
 
