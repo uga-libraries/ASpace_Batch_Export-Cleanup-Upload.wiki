@@ -3,7 +3,7 @@ Hello and welcome to the ArchivesSpace Batching program wiki! If you would like 
 
 ## Summary
 
-This application batch exports records from ArchivesSpace in EAD, MARCXML, Container Label, or PDF form. Additionally, it can run exported EAD records through a series of cleanup processes. Lastly, a user can download the XTF version to upload .xml or .pdf files to their instance of XTF.
+This application batch exports records from ArchivesSpace in EAD, MARCXML, Container Label, or PDF form. Additionally, it can run exported EAD records through a series of cleanup processes. Lastly, a user can upload .xml or .pdf files to their instance of XTF for finding aid websites.
 
 ### ArchivesSpace at UGA
 
