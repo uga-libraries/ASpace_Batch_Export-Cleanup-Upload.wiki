@@ -81,7 +81,6 @@ EAD record to run through. The default is set to all.
    12. `clean_unused_ns()` - Removes any unused namespaces in the EAD.xml file.
    13. `clean_do_dec()` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
    `<ead>` element.
-   14. `clean_suite()` - Runs the above methods according to what the user specified in the custom_clean parameter. Will also add a doctype to the EAD.xml file and encode it in UTF-8.
 
 ### Output
    1. Open Cleaned EAD Folder - This button opens the folder where EAD records that have gone through the
