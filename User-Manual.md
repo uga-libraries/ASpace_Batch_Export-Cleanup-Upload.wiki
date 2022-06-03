@@ -112,11 +112,12 @@ This button will open a popup (window) for users to select files listed on their
 This button will take the Indexer file the user entered in the XTF Indexer Path field and run a command line to re-index any new or changed records. The commands run are **`-index -default`**
 
 ### XTF Options
-![XTF_Options](https://user-images.githubusercontent.com/62658840/129760787-c4f8db7e-8f97-4200-80d8-9e73d9d2b896.jpg)
+![XTF_Options](https://user-images.githubusercontent.com/62658840/171930784-e35af252-340e-4d2b-97ca-192c92a175a9.png)
 
 1. Re-index changed records upon upload (default is true)
-2. Select source folder of records
-3. Change XTF Login Credentials - button that opens the XTF popup window
+2. Update .xml and .lazy files permissions to RW-RW-R (0664) (default is true)
+3. Select source folder of records
+4. Change XTF Login Credentials - button that opens the XTF popup window
 
 ## MARCXML Screen
 ![MARCXML_Export_Demo](https://user-images.githubusercontent.com/62658840/129964350-31ef1bf6-c3a2-4bcf-ba67-2aa749681f71.gif)
