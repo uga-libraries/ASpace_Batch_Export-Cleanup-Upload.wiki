@@ -18,7 +18,7 @@ Input your username, password, and the ArchivesSpace API URL. Use XTF Version - 
 ### XTF login credentials
 ![XTF_Login_Popup_opening-UGA_Version](https://user-images.githubusercontent.com/62658840/129759401-710f180c-3bb0-4c4e-b375-b8c6230fc07d.jpg)
 
-Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), and XTF Indexer Path (the filepath to the indexer file). 
+Input your username, password, the XTF Hostname, XTF RemotePath (where the EAD files are stored), XTF Indexer Path (the filepath to the indexer file), and the XTF Lazy Index Path (the filepath to the .lazy indexer folder for EADs or PDFs).
 
 * A note about establishing XTF credentials. In our testing, we were having trouble connecting users with the remote XTF space. We solved this by adding individual user's IP addresses to secure protocols. 
 
