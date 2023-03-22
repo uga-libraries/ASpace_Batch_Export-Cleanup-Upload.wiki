@@ -55,30 +55,30 @@ This button allows the user to customize how they would like the EAD records to 
 This button allows the user to select what sorts of cleanup they would like the 
 EAD record to run through. The default is set to all.
 
-   1. `add_eadid()` - Takes the resource identifier as listed in ArchivesSpace and
+   1. `Add Resource ID as EADID` - Takes the resource identifier as listed in ArchivesSpace and
    copies it to the <eadid> element in the EAD.xml file.
-   2. `delete_empty_notes()` - Searches for every `<p>` element in the EAD.xml file and 
+   2. `Delete Empty Notes` - Searches for every `<p>` element in the EAD.xml file and 
    checks if there is content in the element. If not, it is deleted.
-   3. `edit_extents()` - Does 2 things. It deletes any empty `<extent>` elements and 
+   3. `Remove (), [], {} from and Empty Extents` - Does 2 things. It deletes any empty `<extent>` elements and 
    removes non-alphanumeric characters from the beginning of extent elements. An example
    would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
-   4. `add_certainty_attr()` - Adds the attribute `certainty="approximate"` to all dates
+   4. `Add Certainty Attribute` - Adds the attribute `certainty="approximate"` to all dates
    that include words such as circa, ca. approximately, etc.
-   5. `add_label_attr()` - Adds the attribute `label="Mixed Materials"` to any container
+   5. `Add label='Mixed Materials' to containers without label` - Adds the attribute `label="Mixed Materials"` to any container
    element that does not already have a label attribute.
-   6. `strip_langmaterial()` - Removes the ending period on the <langmaterial> element.
-   7. `delete_empty_containers()` - Searches an EAD.xml file for all container elements
+   6. `Remove trailing . from langmaterial` - Removes the ending period on the <langmaterial> element.
+   7. `Delete Empty Containers` - Searches an EAD.xml file for all container elements
    and deletes any that are empty.
-   8. `update_barcode()` - This adds a `physloc` element to an element when a container has
+   8. `Add Barcode as physloc Tag` - This adds a `physloc` element to an element when a container has
    a label attribute. It takes an appended barcode to the label and makes it the value
    of the physloc tag.
-   9. `remove_at_leftovers()` - Finds any unitid element with a type that includes an 
+   9. `Remove Archivists' Toolkit IDs` - Finds any unitid element with a type that includes an 
    Archivists Toolkit unique identifier. Deletes that element.
-   10. `remove_archon_ids()` - Finds any unitid element with an Archon unique identifier. Deletes that element.
-   11. `count_xlinks()` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
+   10. `Remove Archon IDs` - Finds any unitid element with an Archon unique identifier. Deletes that element.
+   11. `Remove xlink Prefixes from Digital Objects` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
    attributes.
-   12. `clean_unused_ns()` - Removes any unused namespaces in the EAD.xml file.
-   13. `clean_do_dec()` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
+   12. `Remove Unused Namespaces` - Removes any unused namespaces in the EAD.xml file.
+   13. `Remove All Namespaces` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
    `<ead>` element.
 
 ### Output
