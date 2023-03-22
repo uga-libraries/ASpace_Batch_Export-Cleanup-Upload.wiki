@@ -64,7 +64,7 @@ EAD record to run through. The default is set to all.
    would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
    4. `Add Certainty Attribute` - Adds the attribute `certainty="approximate"` to all dates
    that include words such as circa, ca. approximately, etc.
-   5. `Add label='Mixed Materials' to containers without label` - Adds the attribute `label="Mixed Materials"` to any container
+   5. `Add label='Mixed Materials' to containers without label` - Adds the attribute `label='Mixed Materials'` to any container
    element that does not already have a label attribute.
    6. `Remove trailing . from langmaterial` - Removes the ending period on the <langmaterial> element.
    7. `Delete Empty Containers` - Searches an EAD.xml file for all container elements
