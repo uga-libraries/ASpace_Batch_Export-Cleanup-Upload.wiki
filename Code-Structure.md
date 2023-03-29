@@ -1,5 +1,5 @@
 # as_xtf_GUI.py
-This file acts as the Graphics User Interface (GUI) for the program. It uses PySimpleGUI and its dependencies. There are _25_ functions in the file.
+This file acts as the Graphics User Interface (GUI) for the program. It uses PySimpleGUI and its dependencies. There are _30_ functions in the file.
 
 `EAD_EXPORT_THREAD, MARCXML_EXPORT_THREAD, PDF_EXPORT_THREAD, CONTLABEL_EXPORT_THREAD, XTF_UPLOAD_THREAD, XTF_INDEX_THREAD` - these global variables act as the events for PySimpleGUI's threading feature - an example of which can be found here: [https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Write_Event_Value.py)
 
