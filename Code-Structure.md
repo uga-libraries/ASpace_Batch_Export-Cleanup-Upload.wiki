@@ -327,18 +327,31 @@ default
 ### Steps
 This function opens a window in the GUI that allows a user to choose what operations they want to run in order to
 clean any exported EAD.xml files. These options include:
-   1. Add Resource ID as EADID - Takes the resource identifier as listed in ArchivesSpace and copies it to the `<eadid>` element.
-   2. Delete Empty Notes - Searches for every `<p>` element in the EAD.xml file and checks if there is content in the element. If not, it is deleted.
-   3. Remove `(), [], {}` from and Empty Extents - Does 2 things. It deletes any empty `<extent>` elements and removes brackets, braces, and parentheses from extent elements if they begin with them. An example would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
-   4. Add Certainty Attribute - Adds the attribute `certainty="approximate"` to all dates that include the words: "circa", "ca.", "c", "approximately", "probably", "c.", "between", and "after".
-   5. Add label='Mixed Materials - Adds the attribute `label="Mixed Materials"` to any container element that does not already have a label attribute.
-   6. Remove trailing . from langmaterial - Removes the ending period from the `<langmaterial>` element
-   7. Delete Empty Containers - Searches an EAD.xml file for all container elements and deletes any that are empty.
-   8. Add Barcode as physloc Tag - This adds a `physloc` element to an element when a container has a label attribute. It takes an appended barcode to the label and makes it the value of the physloc tag.
-   9. Remove Archivists' Toolkit IDs - Finds any unitid element with a type that includes an Archivists' Toolkit unique identifier. Deletes that element.
-   10. Remove xlink Prefixes from Digital Objects - Counts every attribute that occurs in a `<dao>` element and deletes the "xlink:" prefixes found in the tag attributes.
-   11. Remove Unused Namespaces - Removes any unused namespaces in the EAD.xml file.
-   12. Remove All Namespaces - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty `<ead>` element.
+   1. `Add Resource ID as EADID` - Takes the resource identifier as listed in ArchivesSpace and
+   copies it to the <eadid> element in the EAD.xml file.
+   2. `Delete Empty Notes` - Searches for every `<p>` element in the EAD.xml file and 
+   checks if there is content in the element. If not, it is deleted.
+   3. `Remove (), [], {} from and Empty Extents` - Does 2 things. It deletes any empty `<extent>` elements and 
+   removes non-alphanumeric characters from the beginning of extent elements. An example
+   would be: `<extent>(13.5x2.5")</extent>`. This would change to `<extent>13.5x2.5"</extent>`.
+   4. `Add Certainty Attribute` - Adds the attribute `certainty="approximate"` to all dates
+   that include words such as circa, ca. approximately, etc.
+   5. `Add label='Mixed Materials' to containers without label` - Adds the attribute `label='Mixed Materials'` to any container
+   element that does not already have a label attribute.
+   6. `Remove trailing . from langmaterial` - Removes the ending period on the <langmaterial> element.
+   7. `Delete Empty Containers` - Searches an EAD.xml file for all container elements
+   and deletes any that are empty.
+   8. `Add Barcode as physloc Tag` - This adds a `physloc` element to an element when a container has
+   a label attribute. It takes an appended barcode to the label and makes it the value
+   of the physloc tag.
+   9. `Remove Archivists' Toolkit IDs` - Finds any unitid element with a type that includes an 
+   Archivists Toolkit unique identifier. Deletes that element.
+   10. `Remove Archon IDs` - Finds any unitid element with an Archon unique identifier. Deletes that element.
+   11. `Remove xlink Prefixes from Digital Objects` - Counts every attribute that occurs in a `<dao>` element. Removes `xlink:` prefixes in all 
+   attributes.
+   12. `Remove Unused Namespaces` - Removes any unused namespaces in the EAD.xml file.
+   13. `Remove All Namespaces` - Replaces other namespaces not removed by `clean_unused_ns()` in the `<ead>` element with an empty
+   `<ead>` element.
 
 The function will write the options selected to the defaults.json file.
 
