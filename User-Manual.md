@@ -195,21 +195,24 @@ Open the folder where PDF files are being exported to.
 ### File
 ![File_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129760940-53c5ec96-d873-4f41-bbac-0585bf64bf42.jpg)
 
-   1. Clear Raw ASpace Export Folder - deletes all files in the folder where EAD records exported from ArchivesSpace are - not cleaned records
-   2. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
-   3. Reset Defaults - Resets the settings for all available options, including folder locations. You have to restart the program to reset defaults.
+   1. Clear Cleaned EAD Folder - deletes all files in the folder where cleaned EAD records are
+   2. Clear EAD Export Folder - deletes all files in the folder where not cleaned EAD records were exported
+   3. Clear MARCXML Export Folder - deletes all files in the folder where MARCXML records were exported
+   4. Clear Container Label Export Folder - deletes all files in the folder where Container Label records were exported
+   5. Clear PDF Export Folder - deletes all files in the folder where PDF records were exported
+   6. Reset Defaults - Resets the settings for all available options, including folder locations. You have to restart the program to reset defaults.
    5. Exit - exits the program
 
 ### Edit
 ![Edit_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129760970-362bacd7-2d0d-4282-8538-2e9ffb2438b7.jpg)
 
    1. Change ASpace Login Credentials - a window to reset your ArchivesSpace credentials
-   2. Change XTF Login Credentials (XTF VERSION ONLY) - a window to reset your XTF credentials
-   3. Change XTF Options (XTF VERSION ONLY) - change XTF options, same as above in XTF Frame: [XTF Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#xtf-options)
-   4. Change EAD Cleanup Defaults - same as [Cleanup Defaults](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#cleanup-options) button above
-   5. Change EAD Export Options - same as [EAD Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#ead-export-options) button above
-   6. Change MARCXML Export Options - same as [MARCXML Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#marcxml-export-options) button above
-   7. Change PDF Export Options - same as [PDF Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#pdf-export-options) button above
+   2. Change EAD Cleanup Defaults - same as [Cleanup Defaults](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#cleanup-options) button above
+   3. Change EAD Export Options - same as [EAD Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#ead-export-options) button above
+   4. Change MARCXML Export Options - same as [MARCXML Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#marcxml-export-options) button above
+   5. Change PDF Export Options - same as [PDF Export Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#pdf-export-options) button above
+   6. Change XTF Login Credentials (XTF VERSION ONLY) - a window to reset your XTF credentials
+   7. Change XTF Options (XTF VERSION ONLY) - change XTF options, same as above in XTF Frame: [XTF Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual#xtf-options)
 
 ### Help
 ![Help_Menu_Options-2](https://user-images.githubusercontent.com/62658840/129761007-ec3f59e8-3bc2-483d-9342-6f092ac5a46c.jpg)
