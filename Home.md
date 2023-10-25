@@ -16,7 +16,7 @@ XTF or eXtensible Text Framework is a project led by the California Digital Libr
 ## Contributors and Special Thanks to:
 
 1. Adriane Hanson - Head of Digital Stewardship at the University of Georgia Libraries
-2. Shawn Kiewel - Application Analyst Specialist at the University of Georgia Libraries
+2. Shawn Kiewel - [Former] Application Analyst Specialist at the University of Georgia Libraries
 3. Kevin Cottrell - GALILEO/Library Infrastructure Systems Architect at the University of Georgia Libraries
 4. Kat Stein - Director of the Hargrett Library
 5. Robert A. Lay, Jr. -  Head of Arrangement and Description of the Richard B. Russell Library for Political Research and Studies
