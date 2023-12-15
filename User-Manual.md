@@ -143,7 +143,7 @@ Open the folder where MARCXML files are being exported to.
 
 
 ## Container Labels Screen
-![CONTLABELS_Export_Demo](https://user-images.githubusercontent.com/62658840/129964436-16b341d5-eabe-4639-8e2e-868fdbbcf6ba.gif)
+![aspace_batch_exporter-container_label_walkthrough](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/assets/62658840/c572cc35-4367-4d36-89c6-577c66533028)
 
 On the top right contains 4 radio buttons where users can select
 what export option they would like to use. The default is set to EAD. Additionally, a user must select which 
@@ -156,10 +156,17 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 * Note: the files returns are in .tsv format
 
 ### Options
-   1. Open Output - open the folder where container label files are being exported to.
-   2. Choose Output Folder: - Choose the output folder where you would like container labels to be exported
-    to.
- 
+#### Label Export Options
+![Choose_Container_Label_Export_Options_popup](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/assets/62658840/d91cbb0f-7926-44fb-891c-6e473dd1b27d)
+
+This button allows the user to customize how they would like Container Labels to be exported. This includes setting the output folder for exports.
+
+   1. Remove non-alphanumeric characters from filename
+   2. Open Output - open the folder where container label files are being exported to.
+   3. Set output folder: - Choose the output folder where you would like container labels to be exported to.
+
+#### Open Output
+Open the folder where PDF files are being exported to.
 
 ## PDF Screen
 !WARNING! - ArchivesSpace versions 2.6.0, 2.7.0, and 2.7.1 will not work. The program will tell you what version you are running on the WARNING label in this screen.
@@ -178,8 +185,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 #### PDF Export Options
 ![PDF_Options](https://user-images.githubusercontent.com/62658840/129760876-ee0dd50f-d2cc-4ea5-8614-cadd0ff303e4.jpg)
 
-This button allows the user to customize how they would like the PDF records to 
-be exported. This includes setting the output folder for exports.
+This button allows the user to customize how they would like the PDF records to be exported. This includes setting the output folder for exports.
 
    1. Include unpublished components (default is false)
    2. Include digital objects (default is true)
