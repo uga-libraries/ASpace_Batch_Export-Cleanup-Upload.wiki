@@ -36,18 +36,19 @@ EXPORT ALL will export all resources for the selected repository (or if you have
 
 ### Options
 #### EAD Export Options
-![EAD_Export_Options](https://user-images.githubusercontent.com/62658840/129760578-ff87d721-923d-4e4a-84dd-4d6564826b5b.jpg)
+![EAD_Export_Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/assets/62658840/073781b5-8085-4078-9a71-d93462dbac37)
 
 This button allows the user to customize how they would like the EAD records to  be exported. This includes setting the options to keep the raw ASpace exports and running the cleanup process on the exported EAD.xml records.
 
-   1. Include unpublished components (default is false)
-   2. Include digital objects (default is true)
-   3. Use numbered container levels (default is true)
-   4. Convert to EAD3 (default is false)
-   5. Keep raw ASpace Exports (default is false)
-   6. Set raw ASpace output folder
-   7. Clean EAD records on export (default is true)
-   8. Set clean ASpace output folder
+   1. Include unpublished components (default is false) - an ArchivesSpace exporting feature to include unpublished components from a collection
+   2. Include digital objects (default is true) - an ArchivesSpace exporting feature to include digital objects that are attached to the resource and associated archival objects
+   3. Use numbered container levels (default is true) - an ArchivesSpace exporting feature to number the container levels in the exported XML file (ex. <c01, c02)
+   4. Convert to EAD3 (default is false) - an ArchivesSpace exporting feature to use EAD3 standard for export. Default is EAD2002
+   5. Remove non-alphanumeric characters from filename (default is true) - remove all characters that are not numbers or letters from the exported filename
+   6. Keep raw ASpace Exports (default is false) - keep the un-edited EAD.XML files that are exported from ArchivesSpace
+   7. Set raw ASpace output folder - set the folder for where to keep un-edited EAD.XML files
+   8. Clean EAD records on export (default is true) - run a series of XML cleanup (see [Cleanup Options](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/wiki/User-Manual/_edit#cleanup-options)) on exported EAD.XML files
+   9. Set clean ASpace output folder - set the folder for where to keep cleaned EAD.XML files
 
 #### Cleanup Options
 ![EAD_Cleanup_Options](https://user-images.githubusercontent.com/62658840/129760628-a23d3647-6ac1-45b3-950f-7aa462ffd96a.jpg)
