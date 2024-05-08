@@ -131,13 +131,14 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### MARCXML Export Options
-![MARCXML_Options](https://user-images.githubusercontent.com/62658840/129760827-894c31c2-054f-457b-bd6e-4fa6cc053275.jpg)
+![image](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/assets/62658840/ba56ea62-cb3c-4861-8b70-adf6aa12c455)
 
 Allows user to specify options on how to export their MARCXML and what folder they want the records saved in.
 
    1. Include unpublished components (default is false)
-   2. Open output folder on export (default is false)
-   3. Set output folder
+   2. Remove non-alphanumeric characters from filename (default is true)
+   3. Open output folder on export (default is false)
+   4. Set output folder
 
 #### Open Output
 Open the folder where MARCXML files are being exported to.
@@ -184,7 +185,7 @@ When a user inputs a resource identifier in the multiline text import (Large Box
 
 ### Options
 #### PDF Export Options
-![PDF_Options](https://user-images.githubusercontent.com/62658840/129760876-ee0dd50f-d2cc-4ea5-8614-cadd0ff303e4.jpg)
+![image](https://github.com/uga-libraries/ASpace_Batch_Export-Cleanup-Upload/assets/62658840/dfe3df8b-2376-4a30-bf04-fadbb35a3543)
 
 This button allows the user to customize how they would like the PDF records to be exported. This includes setting the output folder for exports.
 
@@ -192,8 +193,9 @@ This button allows the user to customize how they would like the PDF records to 
    2. Include digital objects (default is true)
    3. Use numbered container levels (default is true)
    4. Convert to EAD3 (default is false)
-   5. Open ASpace Exports on Export (default is false)
-   6. Set output folder
+   5. Remove non-alphanumeric characters from filename (default is true)
+   6. Open output folder on export (default is false)
+   7. Set output folder
 
 #### Open Output
 Open the folder where PDF files are being exported to.
